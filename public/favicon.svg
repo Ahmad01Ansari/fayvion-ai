@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256"><title>FAYVION AI symbol</title><g transform="translate(-20.35 -21.51) scale(1.159)">
+  <title id="title">FAYVION AI — Symbol Small Cut (D1 Unified Prism Sweep)</title>
+  <defs>
+    <linearGradient id="grad-prism-sm" gradientUnits="userSpaceOnUse" x1="22" y1="32" x2="226" y2="226">
+      <stop offset="0%" stop-color="#00F5D4"/>
+      <stop offset="35%" stop-color="#00D4FF"/>
+      <stop offset="70%" stop-color="#287BFF"/>
+      <stop offset="100%" stop-color="#6D28D9"/>
+    </linearGradient>
+  </defs>
+  <g id="symbol" fill="url(#grad-prism-sm)">
+    <path d="M 114 32 H 226 L 200 84 H 126 L 114 112 A 200 200 0 0 0 60 124 L 90 48 C 95 37 104 32 114 32 Z"/>
+    <path d="M 22 162 A 150 150 0 0 1 234 132 A 290 290 0 0 0 22 162 Z"/>
+    <path d="M 50 162 L 96 150 L 68 226 H 22 L 50 162 Z"/>
+    <path d="M 136 144 H 182 L 214 226 H 168 L 136 144 Z"/>
+  </g>
+</g></svg>
