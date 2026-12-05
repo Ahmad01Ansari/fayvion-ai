@@ -3,7 +3,7 @@ export const SITE_CONFIG = {
   tagline: "Believe. Build. Beyond.",
   description:
     "Engineering a Smarter Tomorrow. We build AI systems, intelligent automation (RPA), full-stack web platforms, Android apps, and custom digital solutions.",
-  url: "https://fayvionai.vercel.app",
+  url: "https://fayvionai.com",
   ogImage: "/images/og/default.png",
   email: "hello@fayvion.ai",
   phone: "+91 XXXXXXXXXX",
