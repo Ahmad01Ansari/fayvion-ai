@@ -11,6 +11,18 @@ export function getGmailConfig() {
   };
 }
 
+export function getResendConfig() {
+  const apiKey = process.env.RESEND_API_KEY || "";
+  const from = process.env.RESEND_FROM_EMAIL || "FAYVION AI <hello@fayvionai.com>";
+  const replyTo = process.env.RESEND_REPLY_TO || "hello@fayvionai.com";
+  return {
+    apiKey,
+    from,
+    replyTo,
+    configured: Boolean(apiKey),
+  };
+}
+
 function escapeHtml(text: string): string {
   return text
     .replace(/&/g, "&amp;")
@@ -18,6 +30,138 @@ function escapeHtml(text: string): string {
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#039;");
+}
+
+export interface EmailAttachmentInput {
+  filename: string;
+  content: Buffer;
+  contentType: string;
+}
+
+interface DeliverEmailParams {
+  to: string;
+  subject: string;
+  text: string;
+  html: string;
+  fromName?: string;
+  replyTo?: string;
+  messageId?: string;
+  inReplyTo?: string;
+  references?: string[];
+  attachments?: EmailAttachmentInput[];
+}
+
+async function deliverEmail(params: DeliverEmailParams): Promise<{
+  success: boolean;
+  provider: "resend" | "gmail_smtp";
+  messageId?: string;
+  fromEmail: string;
+  error?: string;
+}> {
+  const resendCfg = getResendConfig();
+  const gmail = getGmailConfig();
+
+  // 1. Prefer Resend (verified fayvionai.com domain)
+  if (resendCfg.configured) {
+    try {
+      const resend = new Resend(resendCfg.apiKey);
+      const fromAddress = params.fromName
+        ? `${params.fromName} <${resendCfg.replyTo}>`
+        : resendCfg.from;
+
+      const headers: Record<string, string> = {};
+      if (params.messageId) headers["Message-ID"] = params.messageId;
+      if (params.inReplyTo) headers["In-Reply-To"] = params.inReplyTo;
+      if (params.references?.length) headers["References"] = params.references.join(" ");
+
+      const res = await resend.emails.send({
+        from: fromAddress,
+        to: params.to,
+        replyTo: params.replyTo || resendCfg.replyTo,
+        subject: params.subject,
+        text: params.text,
+        html: params.html,
+        headers: Object.keys(headers).length ? headers : undefined,
+        attachments: params.attachments?.map((a) => ({
+          filename: a.filename,
+          content: a.content,
+        })),
+      });
+
+      if (res.error) {
+        return {
+          success: false,
+          provider: "resend",
+          fromEmail: fromAddress,
+          error: res.error.message,
+        };
+      }
+
+      return {
+        success: true,
+        provider: "resend",
+        messageId: params.messageId || res.data?.id,
+        fromEmail: fromAddress,
+      };
+    } catch (err: any) {
+      return {
+        success: false,
+        provider: "resend",
+        fromEmail: resendCfg.from,
+        error: err?.message || "Resend delivery failed",
+      };
+    }
+  }
+
+  // 2. Fallback to Gmail SMTP
+  if (gmail.configured) {
+    try {
+      const transporter = nodemailer.createTransport({
+        host: process.env.SMTP_HOST || "smtp.gmail.com",
+        port: Number(process.env.SMTP_PORT || 465),
+        secure: Number(process.env.SMTP_PORT || 465) === 465,
+        auth: { user: gmail.user, pass: gmail.pass },
+      });
+
+      const info = await transporter.sendMail({
+        from: `"${params.fromName || "FAYVION AI"}" <${gmail.user}>`,
+        to: params.to,
+        replyTo: params.replyTo || resendCfg.replyTo || gmail.user,
+        subject: params.subject,
+        text: params.text,
+        html: params.html,
+        messageId: params.messageId,
+        inReplyTo: params.inReplyTo,
+        references: params.references?.length ? params.references : undefined,
+        attachments: params.attachments?.map((a) => ({
+          filename: a.filename,
+          content: a.content,
+          contentType: a.contentType,
+        })),
+      });
+
+      return {
+        success: true,
+        provider: "gmail_smtp",
+        messageId: info.messageId || params.messageId,
+        fromEmail: gmail.user,
+      };
+    } catch (err: any) {
+      return {
+        success: false,
+        provider: "gmail_smtp",
+        fromEmail: gmail.user,
+        error: err?.message || "Gmail SMTP delivery failed",
+      };
+    }
+  }
+
+  return {
+    success: false,
+    provider: "resend",
+    fromEmail: "unconfigured",
+    error: "No email transport configured. Set RESEND_API_KEY or GMAIL_APP_PASSWORD.",
+  };
 }
 
 function buildReplyHtml(params: {
@@ -45,12 +189,6 @@ function buildReplyHtml(params: {
   `;
 }
 
-export interface EmailAttachmentInput {
-  filename: string;
-  content: Buffer;
-  contentType: string;
-}
-
 export async function sendThreadedReplyEmail(params: {
   toEmail: string;
   clientName: string;
@@ -61,16 +199,8 @@ export async function sendThreadedReplyEmail(params: {
   inReplyTo?: string;
   references?: string[];
   attachments?: EmailAttachmentInput[];
-}): Promise<{
-  success: boolean;
-  provider: "gmail_smtp" | "resend";
-  messageId?: string;
-  fromEmail: string;
-  error?: string;
-}> {
-  const gmail = getGmailConfig();
-  const domain = (gmail.user.split("@")[1] || "fayvion.ai").trim();
-  const generatedMessageId = `<inquiry-${params.shortId}-${Date.now()}@${domain}>`;
+}) {
+  const generatedMessageId = `<inquiry-${params.shortId}-${Date.now()}@fayvionai.com>`;
   const html = buildReplyHtml({
     clientName: params.clientName,
     bodyText: params.text,
@@ -78,109 +208,16 @@ export async function sendThreadedReplyEmail(params: {
     shortId: params.shortId,
   });
 
-  // 1. Prefer Gmail SMTP when GMAIL_APP_PASSWORD is configured
-  if (gmail.configured) {
-    try {
-      const transporter = nodemailer.createTransport({
-        host: process.env.SMTP_HOST || "smtp.gmail.com",
-        port: Number(process.env.SMTP_PORT || 465),
-        secure: Number(process.env.SMTP_PORT || 465) === 465,
-        auth: {
-          user: gmail.user,
-          pass: gmail.pass,
-        },
-      });
-
-      const info = await transporter.sendMail({
-        from: `"FAYVION AI" <${gmail.user}>`,
-        to: params.toEmail,
-        replyTo: process.env.RESEND_REPLY_TO || gmail.user,
-        subject: params.subject,
-        text: params.text,
-        html,
-        messageId: generatedMessageId,
-        inReplyTo: params.inReplyTo,
-        references: params.references?.length ? params.references : undefined,
-        attachments: params.attachments?.map((a) => ({
-          filename: a.filename,
-          content: a.content,
-          contentType: a.contentType,
-        })),
-      });
-
-      return {
-        success: true,
-        provider: "gmail_smtp",
-        messageId: info.messageId || generatedMessageId,
-        fromEmail: gmail.user,
-      };
-    } catch (err: any) {
-      return {
-        success: false,
-        provider: "gmail_smtp",
-        fromEmail: gmail.user,
-        error: err?.message || "Gmail SMTP delivery failed",
-      };
-    }
-  }
-
-  // 2. Fallback to Resend if configured
-  const resendKey = process.env.RESEND_API_KEY;
-  const fromAddress = process.env.RESEND_FROM_EMAIL || "FAYVION AI <onboarding@resend.dev>";
-  if (resendKey) {
-    try {
-      const resend = new Resend(resendKey);
-      const headers: Record<string, string> = {
-        "Message-ID": generatedMessageId,
-      };
-      if (params.inReplyTo) headers["In-Reply-To"] = params.inReplyTo;
-      if (params.references?.length) headers["References"] = params.references.join(" ");
-
-      const res = await resend.emails.send({
-        from: fromAddress,
-        to: params.toEmail,
-        replyTo: process.env.RESEND_REPLY_TO || gmail.user || undefined,
-        subject: params.subject,
-        text: params.text,
-        html,
-        headers,
-        attachments: params.attachments?.map((a) => ({
-          filename: a.filename,
-          content: a.content,
-        })),
-      });
-
-      if (res.error) {
-        return {
-          success: false,
-          provider: "resend",
-          fromEmail: fromAddress,
-          error: res.error.message,
-        };
-      }
-
-      return {
-        success: true,
-        provider: "resend",
-        messageId: generatedMessageId,
-        fromEmail: fromAddress,
-      };
-    } catch (err: any) {
-      return {
-        success: false,
-        provider: "resend",
-        fromEmail: fromAddress,
-        error: err?.message || "Resend delivery failed",
-      };
-    }
-  }
-
-  return {
-    success: false,
-    provider: "gmail_smtp",
-    fromEmail: gmail.user || "unconfigured",
-    error: "No email transport configured. Set GMAIL_APP_PASSWORD in .env.",
-  };
+  return deliverEmail({
+    to: params.toEmail,
+    subject: params.subject,
+    text: params.text,
+    html,
+    messageId: generatedMessageId,
+    inReplyTo: params.inReplyTo,
+    references: params.references,
+    attachments: params.attachments,
+  });
 }
 
 /**
@@ -193,7 +230,6 @@ export function stripQuotedReply(rawText: string): string {
 
   for (const line of lines) {
     const trimmed = line.trim();
-    // Stop at common reply headers ("On Mon, ... wrote:", "From:", "-----Original Message-----")
     if (
       /^On .+ wrote:$/i.test(trimmed) ||
       /^-{2,}\s*Original Message\s*-{2,}$/i.test(trimmed) ||
@@ -258,50 +294,12 @@ export async function sendEmployeeInviteEmail(params: {
     </div>
   `;
 
-  const gmail = getGmailConfig();
-  if (gmail.configured) {
-    try {
-      const transporter = nodemailer.createTransport({
-        host: process.env.SMTP_HOST || "smtp.gmail.com",
-        port: Number(process.env.SMTP_PORT || 465),
-        secure: Number(process.env.SMTP_PORT || 465) === 465,
-        auth: { user: gmail.user, pass: gmail.pass },
-      });
-
-      await transporter.sendMail({
-        from: `"FAYVION AI" <${gmail.user}>`,
-        to: params.toEmail,
-        subject,
-        text,
-        html,
-      });
-
-      return { success: true };
-    } catch (err: any) {
-      return { success: false, error: err?.message || "Failed to send onboarding email via Gmail" };
-    }
-  }
-
-  const resendKey = process.env.RESEND_API_KEY;
-  const fromAddress = process.env.RESEND_FROM_EMAIL || "FAYVION AI <onboarding@resend.dev>";
-  if (resendKey) {
-    try {
-      const resend = new Resend(resendKey);
-      const res = await resend.emails.send({
-        from: fromAddress,
-        to: params.toEmail,
-        subject,
-        text,
-        html,
-      });
-      if (res.error) return { success: false, error: res.error.message };
-      return { success: true };
-    } catch (err: any) {
-      return { success: false, error: err?.message || "Failed to send onboarding email" };
-    }
-  }
-
-  return { success: false, error: "No email transport configured." };
+  return deliverEmail({
+    to: params.toEmail,
+    subject,
+    text,
+    html,
+  });
 }
 
 export async function sendLeadAssignedEmail(params: {
@@ -349,29 +347,12 @@ export async function sendLeadAssignedEmail(params: {
     </div>
   `;
 
-  const gmail = getGmailConfig();
-  if (gmail.configured) {
-    try {
-      const transporter = nodemailer.createTransport({
-        host: process.env.SMTP_HOST || "smtp.gmail.com",
-        port: Number(process.env.SMTP_PORT || 465),
-        secure: Number(process.env.SMTP_PORT || 465) === 465,
-        auth: { user: gmail.user, pass: gmail.pass },
-      });
-      await transporter.sendMail({
-        from: `"FAYVION AI" <${gmail.user}>`,
-        to: params.toEmail,
-        subject,
-        text,
-        html,
-      });
-      return { success: true };
-    } catch (err: any) {
-      return { success: false, error: err?.message || "Failed to send lead assignment email" };
-    }
-  }
-
-  return { success: false, error: "Gmail SMTP not configured." };
+  return deliverEmail({
+    to: params.toEmail,
+    subject,
+    text,
+    html,
+  });
 }
 
 export async function sendNewLeadNotificationEmail(params: {
@@ -427,48 +408,11 @@ export async function sendNewLeadNotificationEmail(params: {
     </div>
   `;
 
-  const gmail = getGmailConfig();
-  if (gmail.configured) {
-    try {
-      const transporter = nodemailer.createTransport({
-        host: process.env.SMTP_HOST || "smtp.gmail.com",
-        port: Number(process.env.SMTP_PORT || 465),
-        secure: Number(process.env.SMTP_PORT || 465) === 465,
-        auth: { user: gmail.user, pass: gmail.pass },
-      });
-      await transporter.sendMail({
-        from: `"FAYVION AI" <${gmail.user}>`,
-        to: adminEmail,
-        replyTo: params.email,
-        subject,
-        text,
-        html,
-      });
-      return { success: true };
-    } catch (err: any) {
-      return { success: false, error: err?.message };
-    }
-  }
-
-  const resendKey = process.env.RESEND_API_KEY;
-  const fromAddress = process.env.RESEND_FROM_EMAIL || "FAYVION AI <onboarding@resend.dev>";
-  if (resendKey) {
-    try {
-      const resend = new Resend(resendKey);
-      const res = await resend.emails.send({
-        from: fromAddress,
-        to: adminEmail,
-        replyTo: params.email,
-        subject,
-        text,
-        html,
-      });
-      if (res.error) return { success: false, error: res.error.message };
-      return { success: true };
-    } catch (err: any) {
-      return { success: false, error: err?.message };
-    }
-  }
-
-  return { success: false, error: "No email transport configured." };
+  return deliverEmail({
+    to: adminEmail,
+    replyTo: params.email,
+    subject,
+    text,
+    html,
+  });
 }

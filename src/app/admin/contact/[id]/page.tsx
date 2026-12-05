@@ -13,7 +13,7 @@ import { ConversationThread } from "./ConversationThread";
 import { InquiryTabs } from "./InquiryTabs";
 import { LeadStageStepper } from "./LeadStageStepper";
 import { LeadAssignSelect } from "./LeadAssignSelect";
-import { getGmailConfig } from "@/lib/email";
+import { getGmailConfig, getResendConfig } from "@/lib/email";
 
 export const dynamic = "force-dynamic";
 
@@ -40,6 +40,7 @@ export default async function ContactDetailPage({ params }: { params: Promise<{ 
 
   const employees = teamResult?.data || [];
   const gmail = getGmailConfig();
+  const resend = getResendConfig();
   const assignedList: Array<{ userId: string; name: string; email: string }> = Array.isArray(
     submission.assignedTo
   )
@@ -158,6 +159,8 @@ export default async function ContactDetailPage({ params }: { params: Promise<{ 
                 messages={submission.messages || []}
                 gmailConfigured={gmail.configured}
                 gmailUser={gmail.user}
+                resendConfigured={resend.configured}
+                resendFrom={resend.replyTo}
               />
             }
             internalContent={

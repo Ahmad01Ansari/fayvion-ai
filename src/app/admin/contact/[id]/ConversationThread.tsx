@@ -54,6 +54,8 @@ interface ConversationThreadProps {
   messages: ConversationMessage[];
   gmailConfigured: boolean;
   gmailUser: string;
+  resendConfigured?: boolean;
+  resendFrom?: string;
 }
 
 function formatBytes(bytes: number) {
@@ -72,6 +74,8 @@ export function ConversationThread({
   messages,
   gmailConfigured,
   gmailUser,
+  resendConfigured = false,
+  resendFrom = "hello@fayvionai.com",
 }: ConversationThreadProps) {
   const router = useRouter();
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -232,9 +236,11 @@ export function ConversationThread({
             Client Conversation
           </h2>
           <p className="text-xs text-text-low mt-0.5">
-            {gmailConfigured
+            {resendConfigured
+              ? `Sending via Resend (${resendFrom})${gmailConfigured ? ` · Inbox sync (${gmailUser})` : ""}`
+              : gmailConfigured
               ? `Connected via Gmail (${gmailUser})`
-              : "Add GMAIL_APP_PASSWORD to .env for Gmail SMTP & Inbox Sync"}
+              : "Add RESEND_API_KEY or GMAIL_APP_PASSWORD to .env"}
           </p>
         </div>
 
