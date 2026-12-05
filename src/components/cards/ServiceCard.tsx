@@ -8,6 +8,8 @@ import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { View } from "@react-three/drei";
 import { WarpMesh } from "../animations/WarpMesh";
+import { WarpMeshFallback2D } from "../animations/WarpMeshFallback2D";
+import { useWebGLSupport } from "@/lib/webgl";
 
 interface ServiceCardProps {
   service: Service;
@@ -27,6 +29,7 @@ export function ServiceCard({ service, index = 0 }: ServiceCardProps) {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const IconRender = (IconMap as any)[service.icon] || IconMap.Box;
   const [isHovered, setIsHovered] = useState(false);
+  const hasWebGL = useWebGLSupport();
   const colorCombo = colors[index % colors.length];
   const column = index % 3;
 
@@ -58,12 +61,16 @@ export function ServiceCard({ service, index = 0 }: ServiceCardProps) {
       <div
         className="h-[380px] md:h-full relative overflow-hidden flex flex-col rounded-xl"
       >
-        {/* R3F View Portal - Mounts only on hover so resting cards stay clean and legible */}
+        {/* R3F View Portal (or 2D Canvas fallback when WebGL is disabled) */}
         {isHovered && (
           <div className="absolute inset-0 z-0 opacity-60 transition-opacity duration-500">
-            <View className="w-full h-full">
-              <WarpMesh color1={colorCombo.c1} color2={colorCombo.c2} speed={0.9} />
-            </View>
+            {hasWebGL ? (
+              <View className="w-full h-full">
+                <WarpMesh color1={colorCombo.c1} color2={colorCombo.c2} speed={0.9} />
+              </View>
+            ) : (
+              <WarpMeshFallback2D color1={colorCombo.c1} color2={colorCombo.c2} speed={0.9} />
+            )}
           </div>
         )}
         {/* Subtle animated grain overlay on hover */}

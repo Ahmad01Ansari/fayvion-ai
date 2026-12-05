@@ -3,6 +3,8 @@ import React, { useRef, useMemo } from 'react';
 import { View } from "@react-three/drei";
 import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from 'three';
+import { useWebGLSupport } from "@/lib/webgl";
+import { HeroFallback2D } from "./HeroFallback2D";
 
 function HeroShaderMesh() {
   const meshRef = useRef<THREE.Mesh>(null);
@@ -113,11 +115,17 @@ function HeroShaderMesh() {
 }
 
 export const AnimatedShaderBackground = () => {
+  const hasWebGL = useWebGLSupport();
+
   return (
     <div className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none z-0">
-      <View className="w-full h-full">
-        <HeroShaderMesh />
-      </View>
+      {hasWebGL ? (
+        <View className="w-full h-full">
+          <HeroShaderMesh />
+        </View>
+      ) : (
+        <HeroFallback2D />
+      )}
     </div>
   );
 };
