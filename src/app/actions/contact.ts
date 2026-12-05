@@ -4,8 +4,6 @@ import dbConnect from "@/lib/mongodb";
 import Contact from "@/models/Contact";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
-import { getServerSession } from "next-auth";
-import { authOptions } from "@/lib/auth";
 
 import { sendThreadedReplyEmail, sendLeadAssignedEmail, getGmailConfig, stripQuotedReply } from "@/lib/email";
 import { ImapFlow } from "imapflow";

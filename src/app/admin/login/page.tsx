@@ -69,7 +69,7 @@ export default function AdminLoginPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
-                placeholder="admin@fayvion.ai"
+                placeholder="admin@fayvionai.com"
                 className="w-full bg-obsidian border border-border-dim/60 rounded-xl pl-10 pr-4 py-3 text-sm text-text-high focus:outline-none focus:border-accent-orange transition-colors placeholder:text-text-low/40"
               />
             </div>

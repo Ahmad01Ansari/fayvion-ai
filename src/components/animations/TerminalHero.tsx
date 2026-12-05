@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 
 export function TerminalHero() {
   const [typedText, setTypedText] = useState("");
-  const fullText = "curl -fsSL https://app.fayvion.ai/install | sh";
+  const fullText = "curl -fsSL https://fayvionai.com/install | sh";
   const [showOutput, setShowOutput] = useState(false);
 
   useEffect(() => {

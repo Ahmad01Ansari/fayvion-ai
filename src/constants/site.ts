@@ -6,11 +6,11 @@ export const SITE_CONFIG = {
   url: "https://fayvionai.com",
   ogImage: "/images/og/default.png",
   email: "hello@fayvionai.com",
-  phone: "+91 XXXXXXXXXX",
+  phone: "+91 99532 55783",
   social: {
     linkedIn: "https://linkedin.com/company/fayvionai",
     twitter: "https://x.com/fayvionai",
     github: "https://github.com/fayvionai",
-    whatsapp: "https://wa.me/91XXXXXXXXXX",
+    whatsapp: "https://wa.me/919953255783",
   },
 } as const;

@@ -10,7 +10,7 @@ export const authOptions: NextAuthOptions = {
     CredentialsProvider({
       name: "Admin Portal",
       credentials: {
-        email: { label: "Email", type: "email", placeholder: "admin@fayvion.ai" },
+        email: { label: "Email", type: "email", placeholder: "admin@fayvionai.com" },
         password: { label: "Password", type: "password" },
       },
       async authorize(credentials) {

@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { writeFile, mkdir } from "fs/promises";
 import path from "path";
-import { getServerSession } from "next-auth";
-import { authOptions } from "@/lib/auth";
+import crypto from "crypto";
+import { requireActiveSession } from "@/lib/session-guard";
 
 const ALLOWED_TYPES: Record<string, string> = {
   "image/jpeg": "jpg",
@@ -12,12 +12,53 @@ const ALLOWED_TYPES: Record<string, string> = {
 };
 const MAX_BYTES = 5 * 1024 * 1024; // 5MB
 
+async function uploadToCloudinary(
+  buffer: Buffer,
+  mimeType: string
+): Promise<string | null> {
+  const cloudName = process.env.CLOUDINARY_CLOUD_NAME?.trim();
+  const apiKey = process.env.CLOUDINARY_API_KEY?.trim();
+  const apiSecret = process.env.CLOUDINARY_API_SECRET?.trim();
+
+  if (!cloudName || !apiKey || !apiSecret) {
+    return null;
+  }
+
+  const timestamp = Math.floor(Date.now() / 1000);
+  const folder = "fayvionai/blog";
+  const paramsToSign = `folder=${folder}&timestamp=${timestamp}${apiSecret}`;
+  const signature = crypto.createHash("sha1").update(paramsToSign).digest("hex");
+
+  const dataUri = `data:${mimeType};base64,${buffer.toString("base64")}`;
+  const body = new FormData();
+  body.append("file", dataUri);
+  body.append("api_key", apiKey);
+  body.append("timestamp", String(timestamp));
+  body.append("folder", folder);
+  body.append("signature", signature);
+
+  const res = await fetch(`https://api.cloudinary.com/v1_1/${cloudName}/image/upload`, {
+    method: "POST",
+    body,
+  });
+
+  if (!res.ok) {
+    const errText = await res.text();
+    throw new Error(`Cloudinary upload failed: ${errText}`);
+  }
+
+  const json = await res.json();
+  return json.secure_url || json.url || null;
+}
+
 export async function POST(req: NextRequest) {
   try {
-    const session = await getServerSession(authOptions);
-    if (!session) {
+    try {
+      await requireActiveSession();
+    } catch {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
+
     const formData = await req.formData();
     const file = formData.get("file");
 
@@ -43,6 +84,13 @@ export async function POST(req: NextRequest) {
     const bytes = await file.arrayBuffer();
     const buffer = Buffer.from(bytes);
 
+    // 1. Prefer Cloudinary when CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, and CLOUDINARY_API_SECRET are set
+    const cloudinaryUrl = await uploadToCloudinary(buffer, file.type);
+    if (cloudinaryUrl) {
+      return NextResponse.json({ url: cloudinaryUrl, provider: "cloudinary" });
+    }
+
+    // 2. Local filesystem fallback (dev only)
     const baseName = file.name
       .replace(/\.[^/.]+$/, "")
       .toLowerCase()
@@ -54,9 +102,12 @@ export async function POST(req: NextRequest) {
     await mkdir(uploadDir, { recursive: true });
     await writeFile(path.join(uploadDir, filename), buffer);
 
-    return NextResponse.json({ url: `/uploads/blog/${filename}` });
-  } catch (err) {
+    return NextResponse.json({ url: `/uploads/blog/${filename}`, provider: "local" });
+  } catch (err: any) {
     console.error("Upload failed:", err);
-    return NextResponse.json({ error: "Upload failed." }, { status: 500 });
+    return NextResponse.json(
+      { error: err?.message || "Upload failed." },
+      { status: 500 }
+    );
   }
 }
