@@ -5,7 +5,7 @@ export const SITE_CONFIG = {
     "Engineering a Smarter Tomorrow. We build AI systems, intelligent automation (RPA), full-stack web platforms, Android apps, and custom digital solutions.",
   url: "https://fayvionai.com",
   ogImage: "/images/og/default.png",
-  email: "hello@fayvion.ai",
+  email: "hello@fayvionai.com",
   phone: "+91 XXXXXXXXXX",
   social: {
     linkedIn: "https://linkedin.com/company/fayvionai",
