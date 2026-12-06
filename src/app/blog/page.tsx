@@ -16,7 +16,7 @@ import Image from "next/image";
 export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: "Engineering Insights | FAYVION AI Blog",
+  title: "Engineering Insights",
   description: "Advanced architectural blueprints, AI system deployment strategies, and modernization protocols.",
 };
 

@@ -38,7 +38,7 @@ export async function generateMetadata({
   const description = blog.seoDescription || blog.shortDescription;
 
   return {
-    title: `${title} | FAYVION AI`,
+    title,
     description,
     alternates: { canonical },
     openGraph: {
