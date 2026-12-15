@@ -3,7 +3,7 @@ export const SITE_CONFIG = {
   tagline: "Believe. Build. Beyond.",
   description:
     "Engineering a Smarter Tomorrow. We build AI systems, intelligent automation (RPA), full-stack web platforms, Android apps, and custom digital solutions.",
-  url: "https://fayvionai.com",
+  url: "https://www.fayvionai.com",
   ogImage: "/images/og/default.png",
   email: "hello@fayvionai.com",
   phone: "+91 99532 55783",
