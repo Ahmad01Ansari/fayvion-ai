@@ -75,7 +75,7 @@ export function CaseStudyProcess({ process }: { process: { step: string; descrip
               </div>
               <div className="flex items-center gap-3 mb-6">
                  <div className="w-2 h-2 rounded-full bg-accent-neon" />
-                 <h4 className="text-lg font-display font-bold text-text-high">{p.step}</h4>
+                 <h3 className="text-lg font-display font-bold text-text-high">{p.step}</h3>
               </div>
               <p className="text-sm font-mono text-text-low leading-relaxed">
                 {p.description}

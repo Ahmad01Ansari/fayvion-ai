@@ -6,7 +6,7 @@ import type { Metadata } from "next";
 import { ConsultationBenefits } from "@/components/sections/ConsultationBenefits";
 
 export const metadata: Metadata = {
-  title: "Engineering Consultation | FAYVION AI",
+  title: "Engineering Consultation",
   description: "Consult with our elite engineering leads to audit your bottlenecks and architect a high-performance roadmap for your next breakthrough.",
 };
 
@@ -76,7 +76,7 @@ export default function ContactPage() {
                 <div className="relative bg-surface-100 p-8 md:p-12 border border-border-dim/50 shadow-2xl group/form">
                   <div className="flex items-center justify-between mb-12 border-b border-border-dim/20 pb-8">
                     <div>
-                      <h3 className="text-2xl font-display font-bold text-text-high mb-2">Request Architecture Audit</h3>
+                      <h2 className="text-2xl font-display font-bold text-text-high mb-2">Request Architecture Audit</h2>
                       <p className="text-xs font-mono text-text-low uppercase tracking-widest">Protocol: Direct Lead Inquiry</p>
                     </div>
                     <div className="hidden sm:flex flex-col items-end text-[10px] font-mono text-text-low/40">

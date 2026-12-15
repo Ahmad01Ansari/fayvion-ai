@@ -74,7 +74,7 @@ export function FactoryCulture() {
                 <div className="text-accent-orange mb-6 bg-obsidian w-10 h-10 rounded-sm flex items-center justify-center group-hover:scale-110 transition-transform origin-left">
                   <Icon size={20} strokeWidth={1.5} />
                 </div>
-                <h3 className="text-xl font-display font-medium text-text-high mb-4">{point.title}</h3>
+                <h2 className="text-xl font-display font-medium text-text-high mb-4">{point.title}</h2>
                 <p className="text-sm text-text-low leading-relaxed font-mono opacity-70">
                   {point.description}
                 </p>

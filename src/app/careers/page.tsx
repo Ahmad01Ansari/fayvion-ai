@@ -7,7 +7,7 @@ import {
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Careers | Join the Elite Squad at FAYVION AI",
+  title: "Careers",
   description: "We are recruiting world-class architects and designers to build robust, high-performance digital assets. Explore our open protocols and join the factory.",
 };
 

@@ -126,7 +126,7 @@ export default function TipTapRenderer({ content }: TipTapRendererProps) {
       className="prose prose-invert max-w-none 
         prose-headings:font-display prose-headings:font-medium prose-headings:tracking-tight 
         prose-p:text-text-low prose-p:leading-relaxed prose-p:font-mono prose-p:text-sm
-        prose-img:rounded-lg prose-img:border prose-img:border-border-dim/10
+        prose-img:rounded-lg prose-img:border prose-img:border-border-dim/10 prose-img:w-full prose-img:aspect-video prose-img:object-cover
         prose-blockquote:border-l-accent-orange prose-blockquote:bg-accent-orange/5 prose-blockquote:py-2 prose-blockquote:px-6
         prose-code:text-accent-neon prose-code:bg-surface-200 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded-sm prose-code:font-mono prose-code:text-[13px]
         prose-ul:text-text-low prose-ol:text-text-low"

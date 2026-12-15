@@ -63,6 +63,7 @@ export async function generateMetadata({
       title: `${service.title} | ${SITE_CONFIG.name}`,
       description: service.shortDescription,
       url: `${SITE_CONFIG.url}/services/${slug}`,
+      images: [{ url: SITE_CONFIG.ogImage, width: 1280, height: 640, alt: service.title }],
       type: "website",
     },
   };

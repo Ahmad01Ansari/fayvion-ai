@@ -19,10 +19,10 @@ export function InsightsSidebar({ popularTags = [] }: { popularTags?: string[] }
       {/* Popular Tags from real articles */}
       {popularTags.length > 0 && (
         <div className="p-6 bg-surface-100 border border-white/10 rounded-2xl">
-          <h5 className="text-xs font-mono text-accent-neon uppercase tracking-wider mb-5 flex items-center gap-2">
+          <h3 className="text-xs font-mono text-accent-neon uppercase tracking-wider mb-5 flex items-center gap-2">
             <Tag size={14} />
             Topics &amp; Technologies
-          </h5>
+          </h3>
           <div className="flex flex-wrap gap-2">
             {popularTags.map((tag) => (
               <button

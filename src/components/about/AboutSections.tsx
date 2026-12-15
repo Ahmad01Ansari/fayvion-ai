@@ -160,9 +160,9 @@ export function AboutProcess() {
                 <div className="text-[11px] font-mono text-accent-neon uppercase tracking-widest mb-2">
                   {p.step}
                 </div>
-                <h4 className="text-base font-display font-bold text-text-high leading-tight">
+                <h3 className="text-base font-display font-bold text-text-high leading-tight">
                   {p.title}
-                </h4>
+                </h3>
               </div>
               <p className="text-xs font-mono text-text-low leading-relaxed group-hover:text-text-high transition-colors">
                 {p.desc}
