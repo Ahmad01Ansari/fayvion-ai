@@ -2,7 +2,7 @@ import { ServiceDetail } from "@/types";
 
 export const SERVICE_DETAILS = {
   "ai-intelligent-systems": {
-    title: "AI & Intelligent Systems",
+    title: "AI Automation, RAG & Custom AI Agents",
     slug: "ai-intelligent-systems",
     shortDescription:
       "Custom AI agents, private-data RAG pipelines, LLM integrations, computer vision, and predictive systems engineered for production.",
@@ -114,14 +114,14 @@ export const SERVICE_DETAILS = {
   },
 
   "intelligent-automation": {
-    title: "Intelligent Automation (RPA+AI)",
+    title: "RPA Solution Provider & AI Automation",
     slug: "intelligent-automation",
     shortDescription:
-      "Enterprise RPA bots, Intelligent Document Processing (IDP), browser automation, and CRM/ERP workflow orchestration.",
+      "Enterprise RPA solution provider for Robocorp, Python, Power Automate, Intelligent Document Processing (IDP), and HubSpot/ERP workflow automation.",
     description:
-      "Eliminate repetitive copy-paste operations by combining deterministic RPA bots with AI reasoning for documents, portals, and back-office systems.",
+      "Eliminate repetitive copy-paste operations by combining deterministic RPA bots with AI reasoning for documents, portals, SAP/ASN, and back-office systems.",
     icon: "Zap",
-    technologies: ["Python", "Playwright", "UiPath", "Power Automate", "n8n"],
+    technologies: ["Robocorp", "Python", "Playwright", "Power Automate", "n8n"],
     features: ["RPA & Browser Bots", "Document Processing (IDP)", "CRM/ERP Sync", "Webhook Pipelines"],
     hero: {
       badge: "Automation & RPA",
@@ -225,7 +225,7 @@ export const SERVICE_DETAILS = {
   },
 
   "website-design": {
-    title: "Full-Stack Web & SaaS",
+    title: "Full-Stack Web, SaaS & E-Commerce",
     slug: "website-design",
     shortDescription:
       "High-performance Next.js & React web platforms, SaaS products, e-commerce marketplaces, and modern digital experiences.",
@@ -333,7 +333,7 @@ export const SERVICE_DETAILS = {
   },
 
   "mobile-engineering": {
-    title: "Android & Mobile Apps",
+    title: "Android & Offline-First Mobile Apps",
     slug: "mobile-engineering",
     shortDescription:
       "Fast, reliable Android and cross-platform mobile applications built for startups, field teams, and consumer scale.",
@@ -441,7 +441,7 @@ export const SERVICE_DETAILS = {
   },
 
   "product-enterprise-engineering": {
-    title: "Custom Enterprise & ERP",
+    title: "Custom Enterprise Software, ERP & CRM",
     slug: "product-enterprise-engineering",
     shortDescription:
       "Tailored ERPs, CRMs, internal portals, and on-demand custom software engineered around your exact business rules.",
