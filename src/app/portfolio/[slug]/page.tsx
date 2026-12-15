@@ -25,7 +25,7 @@ export async function generateMetadata({
   if (!project) return { title: "Project Not Found" };
 
   return {
-    title: `${project.title} | Case Study`,
+    title: project.title,
     description: project.description,
   };
 }

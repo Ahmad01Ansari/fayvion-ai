@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { ServiceGrid } from "@/components/sections/ServiceGrid";
 import { IndustryBento } from "@/components/sections/IndustryBento";
@@ -10,6 +11,12 @@ import { SITE_CONFIG } from "@/constants/site";
 import { getBlogs } from "@/app/actions/blog";
 
 export const revalidate = 60;
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "/",
+  },
+};
 
 export default async function Home() {
   const { data: rawBlogs = [] } = await getBlogs({
