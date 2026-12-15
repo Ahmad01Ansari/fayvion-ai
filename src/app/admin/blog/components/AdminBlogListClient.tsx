@@ -30,19 +30,23 @@ export default function AdminBlogListClient({ blogs: initialBlogs }: AdminBlogLi
   const filteredBlogs = blogs.filter((blog) => {
     const matchesStatus = statusFilter === "all" || blog.status === statusFilter;
     const q = searchTerm.toLowerCase();
+
     const matchesSearch =
       !q ||
       blog.title.toLowerCase().includes(q) ||
       blog.slug.toLowerCase().includes(q) ||
       blog.category.toLowerCase().includes(q);
+
     return matchesStatus && matchesSearch;
   });
 
   const handleToggleStatus = async (blog: any) => {
     const nextStatus = blog.status === "published" ? "draft" : "published";
     setTogglingId(blog._id);
+
     try {
       const result = await updateBlog(blog._id, { status: nextStatus });
+
       if (result.success) {
         setBlogs((prev) =>
           prev.map((b) => (b._id === blog._id ? { ...b, status: nextStatus } : b))
@@ -64,8 +68,10 @@ export default function AdminBlogListClient({ blogs: initialBlogs }: AdminBlogLi
     }
 
     setIsDeleting(id);
+
     try {
       const result = await deleteBlog(id);
+
       if (result.success) {
         setBlogs((prev) => prev.filter((b) => b._id !== id));
         router.refresh();

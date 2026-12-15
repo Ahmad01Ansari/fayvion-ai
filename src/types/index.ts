@@ -78,6 +78,7 @@ export interface ServiceDetail extends Service {
 
 // ── Portfolio Project ──
 export interface Project {
+  _id?: string;
   title: string;
   slug: string;
   client: string;
@@ -86,10 +87,17 @@ export interface Project {
   longDescription: string;
   category: string;
   status?: "Active" | "Archived" | "Featured";
+  publishStatus?: "published" | "draft";
+  order?: number;
   services: string[];
   techStack: string[];
   thumbnail: string;
   video?: string;
+  pdfUrl?: string;
+  liveUrl?: string;
+  realWorldProblem?: string;
+  capabilities?: string[];
+  slideshowCaptions?: string[];
   challenge: string;
   solution: string;
   goals: string[];

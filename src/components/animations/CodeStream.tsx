@@ -15,9 +15,11 @@ export function CodeStream() {
 
   useEffect(() => {
     const canvas = canvasRef.current;
+
     if (!canvas) return;
     
     const ctx = canvas.getContext("2d");
+
     if (!ctx) return;
 
     // Resize handler
@@ -25,6 +27,7 @@ export function CodeStream() {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
     };
+
     setSize();
     window.addEventListener("resize", setSize);
 

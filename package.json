@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "lint:anti-slop": "oxlint"
   },
   "dependencies": {
     "@floating-ui/dom": "^1.7.6",
@@ -70,6 +71,7 @@
     "zustand": "^5.0.12"
   },
   "devDependencies": {
+    "@oxlint/plugins": "1.98.0",
     "@tailwindcss/postcss": "^4",
     "@types/mailparser": "^3.9.0",
     "@types/node": "^20",
@@ -79,6 +81,7 @@
     "@types/three": "^0.184.1",
     "eslint": "^9",
     "eslint-config-next": "16.2.2",
+    "oxlint": "1.98.0",
     "tailwindcss": "^4",
     "typescript": "^5"
   }

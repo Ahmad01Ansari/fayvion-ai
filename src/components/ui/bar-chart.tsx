@@ -23,7 +23,6 @@ import {
   useRef,
   useState,
   type Dispatch,
-  type ReactElement,
   type ReactNode,
   type RefObject,
   type SetStateAction,
@@ -84,6 +83,7 @@ export interface LineConfig {
 // ─── Bar Chart Context ───────────────────────────────────────────────────────
 
 type ScaleLinearType<Output> = ReturnType<typeof scaleLinear<Output>>;
+
 type ScaleBandType<Domain extends { toString(): string }> = ReturnType<
   typeof scaleBand<Domain>
 >;
@@ -139,12 +139,14 @@ function BarChartProvider({
 
 export function useChart(): BarChartContextValue {
   const context = useContext(BarChartContext);
+
   if (!context) {
     throw new Error(
       "useChart must be used within a BarChartProvider. " +
         "Make sure your component is wrapped in <BarChart>."
     );
   }
+
   return context;
 }
 
@@ -425,9 +427,11 @@ function TooltipBox({
     if (tooltipRef.current) {
       const w = tooltipRef.current.offsetWidth;
       const h = tooltipRef.current.offsetHeight;
+
       if (w > 0 && w !== tooltipWidth) {
         setTooltipWidth(w);
       }
+
       if (h > 0 && h !== tooltipHeight) {
         setTooltipHeight(h);
       }
@@ -468,6 +472,7 @@ function TooltipBox({
   const transformOrigin = shouldFlipX ? "right top" : "left top";
 
   const container = containerRef.current;
+
   if (!(mounted && container)) {
     return null;
   }
@@ -535,7 +540,7 @@ export function ChartTooltip({
     xDataKey,
     containerRef,
     orientation,
-    yScale,
+    yScale: _yScale,
   } = useChart();
 
   const isHorizontal = orientation === "horizontal";
@@ -551,9 +556,11 @@ export function ChartTooltip({
   const xWithMargin = x + margin.left;
 
   const firstBarDataKey = bars[0]?.dataKey;
+
   const firstBarY = firstBarDataKey
     ? (tooltipData?.yPositions[firstBarDataKey] ?? 0)
     : 0;
+
   const yWithMargin = firstBarY + margin.top;
 
   const springConfig = { stiffness: 300, damping: 30 };
@@ -583,10 +590,12 @@ export function ChartTooltip({
     if (!tooltipData) {
       return undefined;
     }
+
     return String(tooltipData.point[xDataKey] ?? "");
   }, [tooltipData, xDataKey]);
 
   const container = containerRef.current;
+
   if (!(mounted && container)) {
     return null;
   }
@@ -805,6 +814,7 @@ export function BarXAxis({
 
   const labelsToShow = useMemo(() => {
     const domain = xScale.domain();
+
     if (domain.length === 0) {
       return [];
     }
@@ -826,6 +836,7 @@ export function BarXAxis({
   const crosshairX = tooltipData ? tooltipData.x + margin.left : null;
 
   const container = containerRef.current;
+
   if (!(mounted && container)) {
     return null;
   }
@@ -834,10 +845,12 @@ export function BarXAxis({
     <div className="pointer-events-none absolute inset-0">
       {labelsToShow.map((item) => {
         let opacity = 1;
+
         if (isHovering && crosshairX !== null) {
           const fadeBuffer = 20;
           const fadeRadius = tickerHalfWidth + fadeBuffer;
           const distance = Math.abs(item.x - crosshairX);
+
           if (distance < tickerHalfWidth) {
             opacity = 0;
           } else if (distance < fadeRadius) {
@@ -895,6 +908,7 @@ export function BarYAxis({
 
   const labels = useMemo(() => {
     const domain = xScale.domain();
+
     let items = domain.map((label) => ({
       label,
       y: (xScale(label) ?? 0) + bandWidth / 2 + margin.top,
@@ -955,14 +969,16 @@ export interface BarProps {
 
 function resolveRadius(lineCap: "round" | "butt" | number, barWidth: number): number {
   if (lineCap === "butt") return 0;
+
   if (lineCap === "round") return barWidth / 2;
+
   return lineCap;
 }
 
 export function Bar({
   dataKey,
   fill = chartCssVars.linePrimary,
-  stroke,
+  stroke: _stroke,
   lineCap = "round",
   animate = true,
   animationType = "grow",
@@ -996,6 +1012,7 @@ export function Bar({
   const singleBarWidth = stacked
     ? bandWidth
     : bandWidth / barCount;
+
   const actualBarWidth = fixedBarWidth ?? singleBarWidth;
 
   const radius = resolveRadius(lineCap, actualBarWidth);
@@ -1008,6 +1025,7 @@ export function Bar({
         const value = typeof d[dataKey] === "number" ? (d[dataKey] as number) : 0;
 
         const bandStart = xScale(category) ?? 0;
+
         const stackOffset = stacked
           ? stackOffsets.get(i)?.get(dataKey) ?? 0
           : 0;
@@ -1024,6 +1042,7 @@ export function Bar({
           barH = actualBarWidth;
           barW = barLength;
           barX = stacked ? stackOffset : 0;
+
           if (stacked && stackGap > 0 && barIndex > 0) {
             barX += stackGap;
             barW = Math.max(0, barW - stackGap);
@@ -1035,6 +1054,7 @@ export function Bar({
           barW = actualBarWidth;
           barH = innerHeight - scaledY;
           barY = stacked ? scaledY - stackOffset : scaledY;
+
           if (stacked && stackGap > 0 && barIndex > 0) {
             barY += stackGap;
             barH = Math.max(0, barH - stackGap);
@@ -1047,6 +1067,7 @@ export function Bar({
 
         const isHovered = hoveredBarIndex === i;
         const someoneHovered = hoveredBarIndex !== null;
+
         const barOpacity = someoneHovered
           ? isHovered ? 1 : fadedOpacity
           : 1;
@@ -1056,6 +1077,7 @@ export function Bar({
         // Build path with rounded corners on the "end" side
         const r = Math.min(radius, barW / 2, barH / 2);
         let path: string;
+
         if (isHorizontal) {
           // Round right side
           path = `M${barX},${barY} L${barX + barW - r},${barY} Q${barX + barW},${barY} ${barX + barW},${barY + r} L${barX + barW},${barY + barH - r} Q${barX + barW},${barY + barH} ${barX + barW - r},${barY + barH} L${barX},${barY + barH}Z`;
@@ -1068,12 +1090,15 @@ export function Bar({
         const originY = isHorizontal ? barY + barH / 2 : innerHeight;
 
         const shouldAnimateEntry = animate && !isLoaded;
+
         const growInitial = isHorizontal
           ? { scaleX: 0, opacity: 0 }
           : { scaleY: 0, opacity: 0 };
+
         const growAnimate = isHorizontal
           ? { scaleX: 1, opacity: barOpacity }
           : { scaleY: 1, opacity: barOpacity };
+
         const growTransition = {
           [isHorizontal ? "scaleX" : "scaleY"]: {
             duration: animationDuration / 1000,
@@ -1163,7 +1188,9 @@ LegendItemComponent.displayName = "LegendItem";
 
 export function LegendMarker({ className = "" }: { className?: string }) {
   const item = useContext(LegendContext);
+
   if (!item) return null;
+
   return (
     <span
       className={cn("h-3 w-3 shrink-0 rounded-sm", className)}
@@ -1176,7 +1203,9 @@ LegendMarker.displayName = "LegendMarker";
 
 export function LegendLabel({ className = "" }: { className?: string }) {
   const item = useContext(LegendContext);
+
   if (!item) return null;
+
   return (
     <span className={cn("text-sm text-muted-foreground", className)}>
       {item.label}
@@ -1274,6 +1303,7 @@ export function BarLineIndicator({
       const value = typeof d[valueKey] === "number" ? (d[valueKey] as number) : 0;
       const x = (xScale(category) ?? 0) + bandWidth / 2;
       const y = yScale(value) ?? 0;
+
       return { x, y };
     });
   }, [data, valueKey, xKey, xScale, yScale, bandWidth]);
@@ -1319,12 +1349,14 @@ function extractBarConfigs(children: ReactNode): BarConfig[] {
       displayName?: string;
       name?: string;
     };
+
     const componentName =
       typeof child.type === "function"
         ? childType.displayName || childType.name || ""
         : "";
 
     const props = child.props as BarProps | undefined;
+
     const isBarComponent =
       componentName === "Bar" ||
       child.type === Bar ||
@@ -1402,6 +1434,7 @@ function BarChartInner({
 
   const xScale = useMemo(() => {
     const domain = data.map((d) => String(d[xDataKey] ?? ""));
+
     return scaleBand<string>({
       range: isHorizontal ? [0, innerHeight] : [0, innerWidth],
       domain,
@@ -1417,18 +1450,22 @@ function BarChartInner({
     if (stacked) {
       for (const d of data) {
         let sum = 0;
+
         for (const bar of bars) {
           const value = d[bar.dataKey];
+
           if (typeof value === "number") {
             sum += value;
           }
         }
+
         if (sum > maxValue) maxValue = sum;
       }
     } else {
       for (const bar of bars) {
         for (const d of data) {
           const value = d[bar.dataKey];
+
           if (typeof value === "number" && value > maxValue) {
             maxValue = value;
           }
@@ -1449,13 +1486,16 @@ function BarChartInner({
     if (!stacked) return new Map<number, Map<string, number>>();
 
     const offsets = new Map<number, Map<string, number>>();
+
     for (let i = 0; i < data.length; i++) {
       const d = data[i]!;
       let cumulative = 0;
       const barOffsets = new Map<string, number>();
+
       for (const bar of bars) {
         barOffsets.set(bar.dataKey, cumulative);
         const value = d[bar.dataKey];
+
         if (typeof value === "number") {
           if (isHorizontal) {
             cumulative += innerWidth - (yScale(value) ?? innerWidth);
@@ -1464,8 +1504,10 @@ function BarChartInner({
           }
         }
       }
+
       offsets.set(i, barOffsets);
     }
+
     return offsets;
   }, [data, bars, stacked, yScale, innerHeight, innerWidth, isHorizontal]);
 
@@ -1475,12 +1517,14 @@ function BarChartInner({
     const timer = setTimeout(() => {
       setIsLoaded(true);
     }, animationDuration);
+
     return () => clearTimeout(timer);
   }, [animationDuration]);
 
   const handleMouseMove = useCallback(
     (event: React.MouseEvent<SVGGElement>) => {
       const point = localPoint(event);
+
       if (!point) return;
 
       const chartX = point.x - margin.left;
@@ -1514,8 +1558,10 @@ function BarChartInner({
 
         const yPositions: Record<string, number> = {};
         const xPositions: Record<string, number> = {};
+
         for (const bar of bars) {
           const value = d[bar.dataKey];
+
           if (typeof value === "number") {
             if (isHorizontal) {
               xPositions[bar.dataKey] = innerWidth - (yScale(value) ?? innerWidth);

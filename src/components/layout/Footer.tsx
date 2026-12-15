@@ -22,7 +22,7 @@ export function Footer() {
             </p>
             
             <div className="mt-4">
-              <h4 className="text-sm font-medium text-text-high mb-3">Subscribe to our newsletter</h4>
+              <h3 className="text-sm font-medium text-text-high mb-3">Subscribe to our newsletter</h3>
               <form className="flex gap-2 relative z-50">
                 <input 
                   type="email" 

@@ -15,11 +15,13 @@ export const metadata = {
 
 export default async function ContactListPage() {
   const session = await getServerSession(authOptions);
+
   if (!session) {
     redirect("/admin/login");
   }
 
   const isAdmin = session.user.role === "admin";
+
   const [{ data: submissions = [] }, teamResult] = await Promise.all([
     getSubmissions(),
     isAdmin ? getTeamMembers() : Promise.resolve({ data: [] }),

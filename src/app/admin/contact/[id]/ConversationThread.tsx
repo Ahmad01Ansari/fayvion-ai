@@ -60,7 +60,9 @@ interface ConversationThreadProps {
 
 function formatBytes(bytes: number) {
   if (bytes < 1024) return `${bytes} B`;
+
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
@@ -89,6 +91,7 @@ export function ConversationThread({
   const [attachments, setAttachments] = useState<File[]>([]);
   const [isSending, setIsSending] = useState(false);
   const [isSyncing, setIsSyncing] = useState(false);
+
   const [feedback, setFeedback] = useState<{ type: "success" | "error"; text: string } | null>(
     null
   );
@@ -118,9 +121,11 @@ export function ConversationThread({
 
   const handleFilesSelected = (e: React.ChangeEvent<HTMLInputElement>) => {
     const selected = Array.from(e.target.files || []);
+
     if (selected.length > 0) {
       setAttachments((prev) => [...prev, ...selected]);
     }
+
     e.target.value = "";
   };
 
@@ -130,14 +135,17 @@ export function ConversationThread({
 
   const handleSendReply = async (e?: React.FormEvent) => {
     if (e) e.preventDefault();
+
     if ((!replyText.trim() && attachments.length === 0) || isSending) return;
 
     setIsSending(true);
     setFeedback(null);
+
     try {
       const formData = new FormData();
       formData.append("subject", subject);
       formData.append("text", replyText);
+
       for (const file of attachments) {
         formData.append("files", file);
       }
@@ -146,6 +154,7 @@ export function ConversationThread({
         method: "POST",
         body: formData,
       });
+
       const res = await response.json();
 
       if (response.ok && res.success) {
@@ -165,6 +174,7 @@ export function ConversationThread({
           text: res.error || "Email could not be delivered.",
         });
       }
+
       router.refresh();
     } catch (err: any) {
       setFeedback({ type: "error", text: err.message || "Failed to send reply" });
@@ -176,8 +186,10 @@ export function ConversationThread({
   const handleSyncInbox = async () => {
     setIsSyncing(true);
     setFeedback(null);
+
     try {
       const res = await syncGmailReplies(id);
+
       if (res.success) {
         setFeedback({
           type: "success",
@@ -199,12 +211,15 @@ export function ConversationThread({
 
   const handleLogClientReply = async (e: React.FormEvent) => {
     e.preventDefault();
+
     if (!clientReplyText.trim() || isLoggingClient) return;
 
     setIsLoggingClient(true);
     setFeedback(null);
+
     try {
       const res = await recordClientReply(id, { text: clientReplyText, subject });
+
       if (res.success) {
         setClientReplyText("");
         setShowLogClient(false);
@@ -222,7 +237,9 @@ export function ConversationThread({
 
   const getFileIcon = (type: string) => {
     if (type.startsWith("image/")) return <ImageIcon size={13} className="text-accent-neon" />;
+
     if (type === "application/pdf") return <FileText size={13} className="text-red-400" />;
+
     return <File size={13} className="text-text-low" />;
   };
 
@@ -270,6 +287,7 @@ export function ConversationThread({
       <div className="p-6 space-y-5 max-h-[540px] overflow-y-auto bg-obsidian/40">
         {threadMessages.map((msg, idx) => {
           const isAdmin = msg.sender === "admin";
+
           return (
             <div
               key={msg._id || idx}

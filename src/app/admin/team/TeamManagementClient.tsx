@@ -39,9 +39,11 @@ interface TeamMember {
 function generateClientPassword() {
   const chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$";
   let out = "";
+
   for (let i = 0; i < 12; i++) {
     out += chars[Math.floor(Math.random() * chars.length)];
   }
+
   return out;
 }
 
@@ -58,18 +60,22 @@ export function TeamManagementClient({
   const [showPassword, setShowPassword] = useState(false);
   const [isCreating, setIsCreating] = useState(false);
   const [busyId, setBusyId] = useState<string | null>(null);
+
   const [feedback, setFeedback] = useState<{ type: "success" | "error"; text: string } | null>(
     null
   );
 
   const handleCreate = async (e: React.FormEvent) => {
     e.preventDefault();
+
     if (isCreating) return;
 
     setIsCreating(true);
     setFeedback(null);
+
     try {
       const res = await createEmployeeAccount({ name, email, tempPassword });
+
       if (!res.success) {
         setFeedback({ type: "error", text: res.error || "Could not create account" });
       } else {
@@ -94,8 +100,10 @@ export function TeamManagementClient({
   const handleToggleActive = async (member: TeamMember) => {
     const nextActive = !member.isActive;
     setBusyId(member._id);
+
     try {
       const res = await toggleEmployeeActive(member._id, nextActive);
+
       if (res.success) {
         setMembers((prev) =>
           prev.map((m) => (m._id === member._id ? { ...m, isActive: nextActive } : m))
@@ -113,9 +121,12 @@ export function TeamManagementClient({
     if (!confirm(`Delete employee account "${member.name}" (${member.email})? This cannot be undone.`)) {
       return;
     }
+
     setBusyId(member._id);
+
     try {
       const res = await deleteEmployeeAccount(member._id);
+
       if (res.success) {
         setMembers((prev) => prev.filter((m) => m._id !== member._id));
         router.refresh();

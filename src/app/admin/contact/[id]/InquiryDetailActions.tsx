@@ -21,8 +21,10 @@ export function InquiryDetailActions({
 
   const handleArchive = async () => {
     setBusy("archive");
+
     try {
       const res = await updateSubmissionStatus(id, "spam");
+
       if (!res.success) throw new Error(res.error);
       router.refresh();
     } catch (err: any) {
@@ -36,9 +38,12 @@ export function InquiryDetailActions({
     if (!confirm(`Delete inquiry from "${name}"? This action cannot be undone.`)) {
       return;
     }
+
     setBusy("delete");
+
     try {
       const res = await deleteSubmission(id);
+
       if (!res.success) throw new Error(res.error);
       router.push("/admin/contact");
       router.refresh();

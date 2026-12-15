@@ -14,12 +14,15 @@ import { Metadata } from "next";
 function extractHeadings(content: any): { text: string; level: number }[] {
   if (!content || !Array.isArray(content.content)) return [];
   const headings: { text: string; level: number }[] = [];
+
   for (const node of content.content) {
     if (node.type === "heading" && Array.isArray(node.content)) {
       const text = node.content.map((c: any) => c.text || "").join("").trim();
+
       if (text) headings.push({ text, level: node.attrs?.level || 2 });
     }
   }
+
   return headings;
 }
 

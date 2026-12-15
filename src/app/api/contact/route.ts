@@ -26,6 +26,7 @@ export async function POST(req: Request) {
       "unknown";
 
     const rate = checkRateLimit(`contact:${ip}`, 5, 60_000);
+
     if (!rate.allowed) {
       return NextResponse.json(
         { success: false, error: "Too many requests. Please try again shortly." },
@@ -44,6 +45,7 @@ export async function POST(req: Request) {
     }
 
     const result = await createSubmission(validatedData);
+
     if (!result.success || !result.id) {
       return NextResponse.json({ success: false, error: result.error }, { status: 400 });
     }
@@ -70,6 +72,7 @@ export async function POST(req: Request) {
     if (error instanceof z.ZodError) {
       return NextResponse.json({ success: false, error: "Validation failed" }, { status: 400 });
     }
+
     return NextResponse.json(
       { success: false, error: error.message || "Internal server error" },
       { status: 500 }

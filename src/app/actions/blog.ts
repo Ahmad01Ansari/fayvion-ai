@@ -30,6 +30,7 @@ const blogSchema = z.object({
  */
 async function verifySession() {
   await requireActiveSession();
+
   return true;
 }
 
@@ -51,28 +52,34 @@ export async function createBlog(data: any) {
 
     // Deep JSON Repair: Scan for 'technicalAsset' or 'image' nodes and ensure attrs.src exists
     if (validatedData.content && validatedData.content.content) {
-      const repairNodes = (nodes: any[]) => {
-        return nodes.map(node => {
+      const repairNodes = (nodes: any[]): any[] => {
+        return nodes.flatMap((node) => {
           const isImageNode = node.type === 'technicalAsset' || node.type === 'image';
+
           if (isImageNode && !node.attrs?.src) {
-             // Self-Healing Strategy: Check for hidden/escaped src attributes
-             const backupSrc = node.attrs?.['data-src'] || node.attrs?.data_src || node.attrs?.['xlink:href'];
-             if (backupSrc) {
-                console.log(`📡 REPAIR_LOG: Self-Healed ${node.type} from backup source.`);
-                node.attrs.src = backupSrc;
-             } else {
-                console.log(`📡 REPAIR_LOG: Deleting empty ${node.type} node. FULL_NODE:`, JSON.stringify(node));
-                return null;
-             }
+            // Self-Healing Strategy: Check for hidden/escaped src attributes
+            const backupSrc = node.attrs?.['data-src'] || node.attrs?.data_src || node.attrs?.['xlink:href'];
+
+            if (backupSrc) {
+              console.log(`📡 REPAIR_LOG: Self-Healed ${node.type} from backup source.`);
+              node.attrs.src = backupSrc;
+            } else {
+              console.log(`📡 REPAIR_LOG: Deleting empty ${node.type} node. FULL_NODE:`, JSON.stringify(node));
+
+              return [];
+            }
           }
+
           if (isImageNode && node.attrs?.src) {
-             console.log(`📡 REPAIR_LOG: Preserving ${node.type} node with asset identity.`);
+            console.log(`📡 REPAIR_LOG: Preserving ${node.type} node with asset identity.`);
           }
+
           if (node.content && Array.isArray(node.content)) {
             node.content = repairNodes(node.content);
           }
-          return node;
-        }).filter(Boolean);
+
+          return [node];
+        });
       };
       
       validatedData.content.content = repairNodes(validatedData.content.content);
@@ -91,9 +98,12 @@ export async function createBlog(data: any) {
   } catch (error: any) {
     if (error instanceof z.ZodError) {
       const errorMsg = error.issues.map((issue: any) => `${issue.path.join(".")}: ${issue.message}`).join(", ");
+
       return { success: false, error: `Validation Failed: ${errorMsg}` };
     }
+
     console.error("Create Blog Error:", error.message);
+
     return { success: false, error: error.message || "An unexpected error occurred" };
   }
 }
@@ -111,12 +121,14 @@ export async function getBlogs(options: {
     // Only authenticated active users may query non-published blogs
     if (safeFilter.status !== "published") {
       const session = await getOptionalActiveSession();
+
       if (!session) {
         safeFilter.status = "published";
       }
     }
 
     const blogs = await Blog.find(safeFilter).sort(sort).limit(limit);
+
     return { success: true, data: JSON.parse(JSON.stringify(blogs)) };
   } catch (error: any) {
     return { success: false, error: error.message };
@@ -127,9 +139,11 @@ export async function incrementView(slug: string) {
   try {
     await dbConnect();
     await Blog.findOneAndUpdate({ slug }, { $inc: { views: 1 } });
+
     return { success: true };
   } catch (error: any) {
     console.error("Increment View Error:", error.message);
+
     return { success: false, error: error.message };
   }
 }
@@ -139,7 +153,9 @@ export async function getBlogById(id: string) {
     await requireActiveSession();
     await dbConnect();
     const blog = await Blog.findById(id);
+
     if (!blog) return { success: false, error: "Blog not found" };
+
     return { success: true, data: JSON.parse(JSON.stringify(blog)) };
   } catch (error: any) {
     return { success: false, error: error.message };
@@ -150,13 +166,17 @@ export async function getBlogBySlug(slug: string) {
   try {
     await dbConnect();
     const blog = await Blog.findOne({ slug });
+
     if (!blog) return { success: false, error: "Blog not found" };
+
     if (blog.status !== "published") {
       const session = await getOptionalActiveSession();
+
       if (!session) {
         return { success: false, error: "Blog not found" };
       }
     }
+
     return { success: true, data: JSON.parse(JSON.stringify(blog)) };
   } catch (error: any) {
     return { success: false, error: error.message };
@@ -174,11 +194,13 @@ export async function updateBlog(id: string, data: any) {
     const validatedData = blogSchema.partial().parse(sanitizedData);
     
     const updateData: any = { ...validatedData };
+
     if (validatedData.status === "published") {
       updateData.publishedAt = new Date();
     }
 
     const updatedBlog = await Blog.findByIdAndUpdate(id, updateData, { new: true });
+
     if (!updatedBlog) return { success: false, error: "Blog not found" };
     
     revalidatePath("/blog");
@@ -189,8 +211,10 @@ export async function updateBlog(id: string, data: any) {
   } catch (error: any) {
     if (error instanceof z.ZodError) {
       const errorMsg = error.issues.map((issue: any) => `${issue.path.join(".")}: ${issue.message}`).join(", ");
+
       return { success: false, error: `Validation Failed: ${errorMsg}` };
     }
+
     return { success: false, error: error.message || "Update failed" };
   }
 }
@@ -219,6 +243,7 @@ export async function checkLastPostPersistence() {
   try {
     await dbConnect();
     const latest = await Blog.findOne({}).sort({ createdAt: -1 });
+
     if (!latest) return { success: false, error: "Zero assets detected in aligned database." };
     
     const contentStr = JSON.stringify(latest.content);

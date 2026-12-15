@@ -16,9 +16,11 @@ export const authOptions: NextAuthOptions = {
       async authorize(credentials) {
         const email = credentials?.email?.trim().toLowerCase();
         const password = credentials?.password;
+
         if (!email || !password) return null;
 
         const rate = checkRateLimit(`login:${email}`, 10, 5 * 60_000);
+
         if (!rate.allowed) {
           return null;
         }
@@ -40,11 +42,13 @@ export const authOptions: NextAuthOptions = {
         // 2. Employee / DB-backed user
         await dbConnect();
         const user = await User.findOne({ email });
+
         if (!user || !user.isActive) {
           return null;
         }
 
         const isValid = verifyPassword(password, user.passwordHash);
+
         if (!isValid) {
           return null;
         }
@@ -74,14 +78,17 @@ export const authOptions: NextAuthOptions = {
         token.role = user.role;
         token.mustChangePassword = user.mustChangePassword;
       }
+
       if (trigger === "update" && typeof session?.mustChangePassword === "boolean") {
         token.mustChangePassword = session.mustChangePassword;
       }
+
       return token;
     },
     async session({ session, token }) {
       if (session.user) {
         const adminEmail = process.env.ADMIN_EMAIL?.trim().toLowerCase();
+
         const isEnvAdmin =
           Boolean(adminEmail) && session.user.email?.trim().toLowerCase() === adminEmail;
 
@@ -89,6 +96,7 @@ export const authOptions: NextAuthOptions = {
         session.user.role = isEnvAdmin ? "admin" : token.role || "employee";
         session.user.mustChangePassword = isEnvAdmin ? false : Boolean(token.mustChangePassword);
       }
+
       return session;
     },
   },

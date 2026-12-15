@@ -38,13 +38,16 @@ export const SparksCarousel = React.forwardRef<
   // Duplicate items for seamless infinite loop regardless of item count (6, 10, 20+)
   const loopItems = React.useMemo(() => {
     if (items.length === 0) return [];
+
     return [...items, ...items];
   }, [items]);
 
   const applyTransform = React.useCallback((nextOffset: number) => {
     const track = trackRef.current;
+
     if (!track) return;
     const halfWidth = track.scrollWidth / 2;
+
     if (halfWidth <= 0) return;
     const normalized = ((nextOffset % halfWidth) + halfWidth) % halfWidth;
     offsetRef.current = normalized;
@@ -64,6 +67,7 @@ export const SparksCarousel = React.forwardRef<
   // Reset position when filter/items change
   React.useEffect(() => {
     offsetRef.current = 0;
+
     if (trackRef.current) {
       trackRef.current.style.transform = "translate3d(0px, 0, 0)";
     }
@@ -81,14 +85,17 @@ export const SparksCarousel = React.forwardRef<
 
       if (!isPausedRef.current && trackRef.current && viewportRef.current) {
         const halfWidth = trackRef.current.scrollWidth / 2;
+
         if (halfWidth > 0 && trackRef.current.scrollWidth > viewportRef.current.clientWidth) {
           applyTransform(offsetRef.current + speedPxPerSec * dt);
         }
       }
+
       rafId = requestAnimationFrame(tick);
     };
 
     rafId = requestAnimationFrame(tick);
+
     return () => cancelAnimationFrame(rafId);
   }, [items.length, speedPxPerSec, applyTransform]);
 

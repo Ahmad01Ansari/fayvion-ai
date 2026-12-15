@@ -15,8 +15,10 @@ export function NetworkGraph() {
 
   useEffect(() => {
     const canvas = canvasRef.current;
+
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
+
     if (!ctx) return;
 
     let animationFrameId: number;
@@ -32,6 +34,7 @@ export function NetworkGraph() {
     const initNodes = () => {
       nodes = [];
       const numNodes = Math.floor((window.innerWidth * window.innerHeight) / 30000);
+
       for (let i = 0; i < numNodes; i++) {
         nodes.push({
           x: Math.random() * canvas.width,
@@ -52,11 +55,13 @@ export function NetworkGraph() {
         
         // Bounce off walls
         if (node.x < 0 || node.x > canvas.width) node.vx *= -1;
+
         if (node.y < 0 || node.y > canvas.height) node.vy *= -1;
       });
 
       // Draw connections
       ctx.lineWidth = 1;
+
       for (let i = 0; i < nodes.length; i++) {
         for (let j = i + 1; j < nodes.length; j++) {
           const dx = nodes[i].x - nodes[j].x;

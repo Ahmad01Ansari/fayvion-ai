@@ -1,4 +1,3 @@
-import { Container } from "../ui/Container";
 import { Badge } from "../ui/Badge";
 import { Search, TrendingUp, Layout, ShieldCheck } from "lucide-react";
 

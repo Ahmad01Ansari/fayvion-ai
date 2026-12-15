@@ -16,6 +16,7 @@ function rnd(x: number, y: number): number {
   const d = px * (px + 34.56) + py * (py + 34.56);
   px += d;
   py += d;
+
   return fract(px * py);
 }
 
@@ -40,6 +41,7 @@ function fbm(px: number, py: number): number {
   let a = 1.0;
   let x = px;
   let y = py;
+
   for (let i = 0; i < 4; i++) {
     t += a * valueNoise(x, y);
     const nx = 2.0 * (x * 1.0 + y * 0.2);
@@ -48,6 +50,7 @@ function fbm(px: number, py: number): number {
     y = ny;
     a *= 0.5;
   }
+
   return t;
 }
 
@@ -56,6 +59,7 @@ function clouds(px: number, py: number): number {
   let t = 0.0;
   let x = px;
   let y = py;
+
   for (let i = 0; i < 3; i++) {
     const offset = i * 10.0 + x * 0.2 + 0.2 * (1.0 + i) * y + d + i * i;
     const a = d * fbm(offset + x, offset + y);
@@ -65,6 +69,7 @@ function clouds(px: number, py: number): number {
     x *= scale;
     y *= scale;
   }
+
   return t;
 }
 
@@ -86,8 +91,10 @@ export function HeroFallback2D() {
 
   useEffect(() => {
     const canvas = canvasRef.current;
+
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
+
     if (!ctx) return;
 
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -124,6 +131,7 @@ export function HeroFallback2D() {
 
     const resize = () => {
       const parent = canvas.parentElement;
+
       if (!parent) return;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       width = parent.clientWidth || window.innerWidth;
@@ -145,6 +153,7 @@ export function HeroFallback2D() {
 
       for (let py = 0; py < CLOUD_H; py++) {
         const uvY = (py - 0.5 * CLOUD_H) / minDim;
+
         for (let px = 0; px < CLOUD_W; px++) {
           const uvX = (px - 0.5 * CLOUD_W) / minDim;
           // Calm, slow drift (t * 0.12) so it never feels dizzying
@@ -163,6 +172,7 @@ export function HeroFallback2D() {
           data[idx + 3] = 255;
         }
       }
+
       cloudCtx.putImageData(imgData, 0, 0);
     };
 
@@ -188,6 +198,7 @@ export function HeroFallback2D() {
         height * 0.5,
         Math.max(width, height) * 0.75
       );
+
       vig.addColorStop(0, "rgba(11, 17, 30, 0)");
       vig.addColorStop(1, "rgba(11, 17, 30, 0.78)");
       ctx.fillStyle = vig;
@@ -206,8 +217,10 @@ export function HeroFallback2D() {
 
       for (let i = 0; i < meteors.length; i++) {
         const m = meteors[i];
+
         if (!prefersReducedMotion) {
           m.x += m.vx;
+
           if (m.x > 0.82) {
             meteors[i] = createMeteor(false);
             continue;
@@ -216,6 +229,7 @@ export function HeroFallback2D() {
 
         const headX = m.x * width;
         const tailX = headX - m.length;
+
         const getY = (px: number) =>
           m.baseY * height + Math.sin(px * m.freq + m.phase + time * 0.8) * m.amp;
 
@@ -260,7 +274,9 @@ export function HeroFallback2D() {
       if (!document.hidden && !prefersReducedMotion) {
         time += 0.016;
       }
+
       drawFrame();
+
       if (!prefersReducedMotion) {
         rafId = requestAnimationFrame(animate);
       }

@@ -6,7 +6,7 @@ export async function logAudit(params: {
   action: string;
   targetType: "lead" | "user" | "blog";
   targetId: string;
-  details?: Record<string, any>;
+  details?: object;
 }) {
   try {
     await dbConnect();

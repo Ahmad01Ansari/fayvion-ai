@@ -81,6 +81,7 @@ const AnimatedFeatureSpotlight = React.forwardRef<HTMLElement, AnimatedFeatureSp
     );
   }
 );
+
 AnimatedFeatureSpotlight.displayName = 'AnimatedFeatureSpotlight';
 
 export { AnimatedFeatureSpotlight };

@@ -69,6 +69,7 @@ const TechnicalImage = Image.extend({
         tag: "img[src]",
         getAttrs: (element) => {
           if (typeof element === "string") return false;
+
           return {
             src: element.getAttribute("src"),
             alt: element.getAttribute("alt"),
@@ -85,6 +86,7 @@ const TechnicalImage = Image.extend({
         type: this.type,
         getAttributes: (match) => {
           const [, alt, src] = match;
+
           return { src, alt };
         },
       }),
@@ -96,11 +98,13 @@ const PasteMarkdown = Extension.create({
   name: "pasteMarkdown",
   addProseMirrorPlugins() {
     const { editor } = this;
+
     return [
       new Plugin({
         props: {
           handlePaste: (_view, event) => {
             const text = event.clipboardData?.getData("text/plain");
+
             if (!text) return false;
 
             const isMarkdown =
@@ -122,12 +126,14 @@ const PasteMarkdown = Extension.create({
 
                 if (html) {
                   editor.chain().focus().insertContent(html).run();
+
                   return true;
                 }
               } catch (e) {
                 console.error("Markdown paste failed:", e);
               }
             }
+
             return false;
           },
         },
@@ -180,6 +186,7 @@ export default function TipTapEditor({ content, onChange, onStatsChange }: Edito
     onUpdate: ({ editor }) => {
       const json = editor.getJSON();
       onChange(json);
+
       if (onStatsChange) {
         const plain = editor.getText().trim();
         const words = plain ? plain.split(/\s+/).length : 0;
@@ -205,13 +212,16 @@ export default function TipTapEditor({ content, onChange, onStatsChange }: Edito
 
   const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
+
     if (!file) return;
     setIsUploading(true);
+
     try {
       const fd = new FormData();
       fd.append("file", file);
       const res = await fetch("/api/upload", { method: "POST", body: fd });
       const data = await res.json();
+
       if (res.ok && data.url) {
         editor
           .chain()
@@ -230,6 +240,7 @@ export default function TipTapEditor({ content, onChange, onStatsChange }: Edito
 
   const insertImageByUrl = () => {
     const url = window.prompt("Paste image URL (https://... or /uploads/...):");
+
     if (!url) return;
     editor
       .chain()
@@ -243,12 +254,14 @@ export default function TipTapEditor({ content, onChange, onStatsChange }: Edito
 
   const insertLink = () => {
     const url = window.prompt("Enter link URL:");
+
     if (!url) return;
     editor.chain().focus().extendMarkRange("link").setLink({ href: url }).run();
   };
 
   const insertYoutube = () => {
     const url = window.prompt("Enter YouTube video URL:");
+
     if (!url) return;
     editor.commands.setYoutubeVideo({ src: url });
   };

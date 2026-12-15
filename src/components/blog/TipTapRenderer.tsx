@@ -94,7 +94,7 @@ export default function TipTapRenderer({ content }: TipTapRendererProps) {
     if (typeof content === "string") {
       try {
         return marked.parse(content, { gfm: true, breaks: true }) as string;
-      } catch (e) {
+      } catch {
         return content;
       }
     }
@@ -102,17 +102,21 @@ export default function TipTapRenderer({ content }: TipTapRendererProps) {
     // Case 2: TipTap JSON (Modern)
     try {
       const html = generateHTML(content, RENDERER_EXTENSIONS);
+
       // Diagnostic Trace: Inspect the exact URLs being generated
       if (typeof window !== 'undefined' && html.includes('<img')) {
         const firstImgMatch = html.match(/<img[^>]+src="([^">]+)"/);
         console.log("📡 RENDERER_TRACE:", firstImgMatch ? `URL_FOUND: ${firstImgMatch[1].substring(0, 50)}...` : "NO_SRC_IN_IMG_TAG");
+
         if (html.includes('src="null"') || html.includes('src="undefined"')) {
            console.warn("⚠️ RENDERER_TRACE: Detected broken/null URL in output.");
         }
       }
+
       return html;
     } catch (e) {
       console.error("Renderer failed to generate HTML from JSON:", e);
+
       return "ERROR_GENERATING_CONTENT";
     }
   }, [content]);

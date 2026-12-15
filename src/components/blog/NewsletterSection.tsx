@@ -1,7 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { Mail, Shield, Zap, Target } from "lucide-react";
+import { Mail, Shield, Zap } from "lucide-react";
 
 export function NewsletterSection() {
   return (

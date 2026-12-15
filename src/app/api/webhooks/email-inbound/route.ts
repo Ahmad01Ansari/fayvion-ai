@@ -7,19 +7,23 @@ import { stripQuotedReply } from "@/lib/email";
 
 function extractEmailAddress(raw: string): string {
   const match = raw.match(/<([^>]+)>/);
+
   return (match ? match[1] : raw).trim().toLowerCase();
 }
 
 function safeSecretEqual(a: string, b: string): boolean {
   const bufA = Buffer.from(a);
   const bufB = Buffer.from(b);
+
   if (bufA.length !== bufB.length) return false;
+
   return crypto.timingSafeEqual(bufA, bufB);
 }
 
 export async function POST(req: Request) {
   try {
     const webhookSecret = process.env.EMAIL_WEBHOOK_SECRET;
+
     if (!webhookSecret) {
       return NextResponse.json(
         { error: "Inbound email webhook is not configured" },
@@ -57,6 +61,7 @@ export async function POST(req: Request) {
 
     // 1. Match plus-addressed reply+<id>@
     const plusMatch = String(toRaw).match(/\+([a-f0-9]{24})@/i);
+
     if (plusMatch) {
       contact = await Contact.findById(plusMatch[1]);
     }
@@ -76,6 +81,7 @@ export async function POST(req: Request) {
     }
 
     const alreadyExists = (contact.messages || []).some((m: any) => m.messageId === messageId);
+
     if (alreadyExists) {
       return NextResponse.json({ success: true, deduplicated: true });
     }

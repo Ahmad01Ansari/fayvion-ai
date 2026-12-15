@@ -16,11 +16,15 @@ import {
 import { DottedSurface } from "@/components/ui/dotted-surface";
 import { Metadata } from "next";
 
-const LEGACY_SLUG_REDIRECTS: Record<string, string> = {
-  "digital-transformation": "/services/cloud-infrastructure",
-  "modernization-migration": "/services/cloud-infrastructure",
-  "data-analytics": "/services/cloud-infrastructure",
-};
+const LEGACY_SLUG_REDIRECTS = new Map<string, string>([
+  ["digital-transformation", "/services/cloud-infrastructure"],
+  ["modernization-migration", "/services/cloud-infrastructure"],
+  ["data-analytics", "/services/cloud-infrastructure"],
+]);
+
+const SERVICE_DETAILS_MAP = new Map<string, (typeof SERVICE_DETAILS)[keyof typeof SERVICE_DETAILS]>(
+  Object.entries(SERVICE_DETAILS)
+);
 
 export async function generateMetadata({
   params,
@@ -28,10 +32,12 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  if (LEGACY_SLUG_REDIRECTS[slug]) {
+
+  if (LEGACY_SLUG_REDIRECTS.has(slug)) {
     return { title: "Cloud, Data & Modernization | FAYVION AI" };
   }
-  const service = SERVICE_DETAILS[slug];
+
+  const service = SERVICE_DETAILS_MAP.get(slug);
 
   if (!service) return { title: "Service Not Found" };
 
@@ -47,11 +53,14 @@ export default async function IndividualServicePage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  if (LEGACY_SLUG_REDIRECTS[slug]) {
-    redirect(LEGACY_SLUG_REDIRECTS[slug]);
+
+  const legacyTarget = LEGACY_SLUG_REDIRECTS.get(slug);
+
+  if (legacyTarget) {
+    redirect(legacyTarget);
   }
 
-  const service = SERVICE_DETAILS[slug];
+  const service = SERVICE_DETAILS_MAP.get(slug);
 
   if (!service) {
     notFound();

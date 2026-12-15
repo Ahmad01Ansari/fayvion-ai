@@ -17,8 +17,10 @@ export function WarpMeshFallback2D({
 
   useEffect(() => {
     const canvas = canvasRef.current;
+
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
+
     if (!ctx) return;
 
     let width = 0;
@@ -28,6 +30,7 @@ export function WarpMeshFallback2D({
 
     const resize = () => {
       const parent = canvas.parentElement;
+
       if (!parent) return;
       width = parent.clientWidth || 320;
       height = parent.clientHeight || 380;

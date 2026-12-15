@@ -37,6 +37,7 @@ export function BlogSection({ blogs = [] }: { blogs?: HomeBlogSummary[] }) {
       sorted.sort((a, b) => {
         const scoreA = (a.isFeatured ? 1000 : 0) + (a.views || 0);
         const scoreB = (b.isFeatured ? 1000 : 0) + (b.views || 0);
+
         return scoreB - scoreA;
       });
     } else if (mode === "most-viewed") {
@@ -53,6 +54,7 @@ export function BlogSection({ blogs = [] }: { blogs?: HomeBlogSummary[] }) {
         if (Boolean(a.isFeatured) !== Boolean(b.isFeatured)) {
           return a.isFeatured ? -1 : 1;
         }
+
         return (
           new Date(b.publishedAt || b.createdAt || 0).getTime() -
           new Date(a.publishedAt || a.createdAt || 0).getTime()
@@ -94,6 +96,7 @@ export function BlogSection({ blogs = [] }: { blogs?: HomeBlogSummary[] }) {
               {FILTER_TABS.map((tab) => {
                 const Icon = tab.icon;
                 const active = mode === tab.id;
+
                 return (
                   <button
                     key={tab.id}

@@ -5,17 +5,16 @@ import { Container } from "../ui/Container";
 import { Badge } from "../ui/Badge";
 import { motion } from "framer-motion";
 import { 
-  CheckCircle2, 
   ArrowRight, 
   Quote, 
   Calendar, 
   Target, 
-  Layers,
   ArrowUpRight
 } from "lucide-react";
 import { Project } from "@/types";
 import Image from "next/image";
 import Link from "next/link";
+import { PortfolioMediaShowcase } from "./PortfolioMediaShowcase";
 
 // ── Case Study Challenge & Goals ──
 export function CaseStudyChallenge({ data }: { data: Project }) {
@@ -256,6 +255,38 @@ export function CaseStudyHero({ data }: { data: Project }) {
             </div>
           </motion.div>
         </div>
+      </Container>
+    </section>
+  );
+}
+
+// ── Case Study Media & Artifacts Showcase ──
+export function CaseStudyMediaSection({ data }: { data: Project }) {
+  const slides =
+    data.screenshots && data.screenshots.length > 0
+      ? data.screenshots
+      : [data.thumbnail];
+
+  return (
+    <section className="section-padding bg-surface-100 border-b border-border-dim">
+      <Container>
+        <div className="mb-10 max-w-2xl">
+          <Badge variant="dim" className="mb-4">Visual Walkthrough &amp; Artifacts</Badge>
+          <h2 className="text-3xl sm:text-4xl font-display font-medium text-text-high tracking-tight">
+            Interactive <span className="text-accent-orange">Showcase &amp; Brief</span>
+          </h2>
+          <p className="mt-3 text-sm font-mono text-text-low">
+            Browse UI &amp; architecture slides, watch the demo walkthrough, or download the 1-page capability PDF.
+          </p>
+        </div>
+        <PortfolioMediaShowcase
+          title={data.title}
+          slides={slides}
+          captions={data.slideshowCaptions}
+          videoUrl={data.video}
+          pdfUrl={data.pdfUrl}
+          liveUrl={data.liveUrl}
+        />
       </Container>
     </section>
   );

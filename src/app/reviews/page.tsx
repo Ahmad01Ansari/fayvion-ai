@@ -51,6 +51,7 @@ export default function ReviewsPage() {
         <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
           {CATEGORIES.map((category) => {
             const isActive = activeCategory === category;
+
             return (
               <button
                 key={category}

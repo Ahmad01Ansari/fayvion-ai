@@ -16,8 +16,10 @@ function Counter({ value, suffix = "" }: { value: number; suffix?: string }) {
 
   useEffect(() => {
     if (!isInView) return;
+
     if (value <= 0) {
       setCount(0);
+
       return;
     }
 
@@ -28,6 +30,7 @@ function Counter({ value, suffix = "" }: { value: number; suffix?: string }) {
 
     const timer = setInterval(() => {
       start += increment;
+
       if (start >= end) {
         setCount(end);
         clearInterval(timer);

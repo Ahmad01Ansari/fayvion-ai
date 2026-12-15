@@ -14,6 +14,7 @@ export default async function EditBlogPage({
   params: Promise<{ id: string }>;
 }) {
   const session = await getServerSession(authOptions);
+
   if (!session) {
     redirect("/admin/login");
   }

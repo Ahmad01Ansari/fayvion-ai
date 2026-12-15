@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 
 export function TerminalHero() {
@@ -10,9 +10,11 @@ export function TerminalHero() {
 
   useEffect(() => {
     let i = 0;
+
     const typingInterval = setInterval(() => {
       setTypedText(fullText.slice(0, i));
       i++;
+
       if (i > fullText.length) {
         clearInterval(typingInterval);
         setTimeout(() => setShowOutput(true), 500);

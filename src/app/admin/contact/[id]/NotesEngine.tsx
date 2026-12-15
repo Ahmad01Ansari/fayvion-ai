@@ -37,7 +37,9 @@ interface InternalNote {
 
 function formatBytes(bytes: number) {
   if (bytes < 1024) return `${bytes} B`;
+
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
@@ -60,9 +62,11 @@ export function NotesEngine({
 
   const handleFilesSelected = (e: React.ChangeEvent<HTMLInputElement>) => {
     const selected = Array.from(e.target.files || []);
+
     if (selected.length > 0) {
       setAttachments((prev) => [...prev, ...selected]);
     }
+
     e.target.value = "";
   };
 
@@ -72,7 +76,9 @@ export function NotesEngine({
 
   const getFileIcon = (type: string) => {
     if (type.startsWith("image/")) return <ImageIcon size={13} className="text-accent-neon" />;
+
     if (type === "application/pdf") return <FileText size={13} className="text-red-400" />;
+
     return <File size={13} className="text-text-low" />;
   };
 
@@ -81,9 +87,11 @@ export function NotesEngine({
 
     setIsSubmitting(true);
     setErrorMsg(null);
+
     try {
       const formData = new FormData();
       formData.append("text", noteText);
+
       for (const file of attachments) {
         formData.append("files", file);
       }
@@ -92,6 +100,7 @@ export function NotesEngine({
         method: "POST",
         body: formData,
       });
+
       const result = await response.json();
 
       if (!response.ok || !result.success) {

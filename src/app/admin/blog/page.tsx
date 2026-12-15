@@ -14,6 +14,7 @@ export const metadata = {
 
 export default async function AdminBlogPage() {
   const session = await getServerSession(authOptions);
+
   if (!session) {
     redirect("/admin/login");
   }

@@ -15,15 +15,18 @@ export function StatusActions({ id, currentStatus }: { id: string; currentStatus
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
-      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
+      if (e.target instanceof Node && containerRef.current && !containerRef.current.contains(e.target)) {
         setOpen(false);
       }
     };
+
     const handleEscape = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpen(false);
     };
+
     document.addEventListener("mousedown", handleClickOutside);
     document.addEventListener("keydown", handleEscape);
+
     return () => {
       document.removeEventListener("mousedown", handleClickOutside);
       document.removeEventListener("keydown", handleEscape);
@@ -32,11 +35,14 @@ export function StatusActions({ id, currentStatus }: { id: string; currentStatus
 
   const handleStatusUpdate = async (newStatus: string) => {
     setOpen(false);
+
     if (newStatus === currentStatus) return;
 
     setIsUpdating(true);
+
     try {
       const result = await updateSubmissionStatus(id, newStatus);
+
       if (!result.success) throw new Error(result.error);
       router.refresh();
     } catch (error: any) {

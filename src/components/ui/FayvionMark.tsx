@@ -7,6 +7,7 @@ interface FayvionMarkProps {
 
 export function FayvionMark({ className = "", size = 32 }: FayvionMarkProps) {
   const gradId = useId();
+
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"

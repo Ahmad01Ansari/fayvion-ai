@@ -9,6 +9,7 @@ export const metadata = {
 
 export default async function CreateBlogPage() {
   const session = await getServerSession(authOptions);
+
   if (!session) {
     redirect("/admin/login");
   }

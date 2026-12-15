@@ -90,7 +90,7 @@ for (const [slug, chartData] of Object.entries(charts)) {
   const chartStr = JSON.stringify(chartData, null, 6).replace(/\n/g, '\n      ');
   
   // Find the block for caseStudy where overview is defined
-  const regex = new RegExp('(\"?' + slug + '\"?\\s*:[\\s\\S]*?caseStudy\\s*:\\s*{[\\s\\S]*?overview\\s*:\\s*\".*?\")(,?\\s*})', 'g');
+  const regex = new RegExp('("?' + slug + '"?\\s*:[\\s\\S]*?caseStudy\\s*:\\s*{[\\s\\S]*?overview\\s*:\\s*".*?")(,?\\s*})', 'g');
   
   content = content.replace(regex, (match, p1, p2) => {
     return p1 + ",\n      chart: " + chartStr + p2;
@@ -98,4 +98,5 @@ for (const [slug, chartData] of Object.entries(charts)) {
 }
 
 fs.writeFileSync('src/constants/service-details.ts', content);
+
 console.log('Update complete');

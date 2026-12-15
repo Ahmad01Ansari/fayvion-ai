@@ -2,8 +2,6 @@
 
 import { useState, useEffect, useRef, useSyncExternalStore } from "react";
 import { ArrowRight, Link as LinkIcon, Zap } from "lucide-react";
-import { Badge } from "@/components/ui/Badge";
-import { Button } from "@/components/ui/Button";
 
 export interface TimelineItem {
   id: number;
@@ -81,6 +79,7 @@ export function RadialOrbitalTimeline({ timelineData }: RadialOrbitalTimelinePro
       rotationTimer = setInterval(() => {
         setRotationAngle((prev) => {
           const newAngle = (prev + 0.3) % 360;
+
           return Number(newAngle.toFixed(3));
         });
       }, 50);
@@ -111,6 +110,7 @@ export function RadialOrbitalTimeline({ timelineData }: RadialOrbitalTimelinePro
     if (!mounted) {
       return { x: 0, y: 0, angle: 0, zIndex: 100, opacity: 0.7 };
     }
+
     const angle = ((index / total) * 360 + rotationAngle) % 360;
     const radius = 220; // Slightly larger radius for better spacing
     const radian = (angle * Math.PI) / 180;
@@ -126,16 +126,18 @@ export function RadialOrbitalTimeline({ timelineData }: RadialOrbitalTimelinePro
 
   const getRelatedItems = (itemId: number): number[] => {
     const currentItem = timelineData.find((item) => item.id === itemId);
+
     return currentItem ? currentItem.relatedIds : [];
   };
 
   const isRelatedToActive = (itemId: number): boolean => {
     if (!activeNodeId) return false;
     const relatedItems = getRelatedItems(activeNodeId);
+
     return relatedItems.includes(itemId);
   };
 
-  const getStatusLabel = (status: TimelineItem["status"]) => {
+  const _getStatusLabel = (status: TimelineItem["status"]) => {
     switch (status) {
       case "completed": return "PHASE 1"; // Used as phase labels instead of status
       case "in-progress": return "PHASE 2";
@@ -310,6 +312,7 @@ export function RadialOrbitalTimeline({ timelineData }: RadialOrbitalTimelinePro
                           <div className="flex flex-wrap gap-2">
                             {item.relatedIds.map((relatedId) => {
                               const relatedItem = timelineData.find((i) => i.id === relatedId);
+
                               return (
                                 <button
                                   key={relatedId}

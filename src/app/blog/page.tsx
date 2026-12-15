@@ -9,7 +9,7 @@ import { ReadingStats } from "@/components/blog/ReadingStats";
 import { NewsletterSection } from "@/components/blog/NewsletterSection";
 import { ReadingProgressBar } from "@/components/blog/ReadingProgressBar";
 import { ScrollReveal } from "@/components/animations/ScrollReveal";
-import { Flame, TrendingUp, Award, Zap } from "lucide-react";
+import { Flame, TrendingUp, Award } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 
@@ -42,22 +42,28 @@ export default async function BlogPage(props: { searchParams: Promise<any> }) {
   // 3. Real-time aggregated stats & popular tags from published blogs
   const totalViews = allBlogs.reduce((sum: number, b: any) => sum + (b.views || 0), 0);
   const categoriesCount = new Set(allBlogs.map((b: any) => b.category).filter(Boolean)).size;
+
   const parsedReadTimes = allBlogs.map((b: any) => {
     const match = String(b.readTime || "").match(/\d+/);
+
     return match ? Number(match[0]) : 5;
   });
+
   const avgReadTimeMinutes =
     parsedReadTimes.length > 0
       ? Math.max(1, Math.round(parsedReadTimes.reduce((a: number, b: number) => a + b, 0) / parsedReadTimes.length))
       : 0;
 
   const tagCounts = new Map<string, number>();
+
   for (const b of allBlogs) {
     for (const tag of b.tags || []) {
       const clean = String(tag).trim();
+
       if (clean) tagCounts.set(clean, (tagCounts.get(clean) || 0) + 1);
     }
   }
+
   const popularTags = Array.from(tagCounts.entries())
     .sort((a, b) => b[1] - a[1])
     .slice(0, 12)
@@ -65,29 +71,37 @@ export default async function BlogPage(props: { searchParams: Promise<any> }) {
 
   // 4. Filtered & Sorted Articles
   const excludeFeatured = category === "all" && !query && sortBy === "latest";
+
   const filteredBlogs = allBlogs
     .filter((blog: any) => {
       const matchesCategory = category === "all" || blog.category.toLowerCase().includes(category.toLowerCase());
       const q = query.toLowerCase();
+
       const matchesQuery = !q || 
         blog.title.toLowerCase().includes(q) || 
         blog.shortDescription.toLowerCase().includes(q) ||
         (blog.tags || []).some((t: string) => t.toLowerCase().includes(q));
+
       return matchesCategory && matchesQuery && (!excludeFeatured || blog._id !== featuredBlog?._id);
     })
     .sort((a: any, b: any) => {
       if (sortBy === "popular") {
         return (b.views || 0) - (a.views || 0);
       }
+
       return new Date(b.publishedAt || b.createdAt).getTime() - new Date(a.publishedAt || a.createdAt).getTime();
     });
 
   const buildSortHref = (nextSort: "latest" | "popular") => {
     const params = new URLSearchParams();
+
     if (category !== "all") params.set("category", category);
+
     if (query) params.set("q", query);
+
     if (nextSort === "popular") params.set("sort", "popular");
     const qs = params.toString();
+
     return qs ? `/blog?${qs}#latest` : "/blog#latest";
   };
 

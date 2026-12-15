@@ -13,6 +13,7 @@ export function ScrollReveal({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     const element = containerRef.current;
+
     if (!element) return;
 
     gsap.fromTo(

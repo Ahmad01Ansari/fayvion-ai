@@ -6,18 +6,18 @@ let cachedWebGLSupport: boolean | null = null;
 
 export function checkWebGLSupport(): boolean {
   if (typeof window === "undefined") return false;
+
   if (cachedWebGLSupport !== null) return cachedWebGLSupport;
 
   try {
     const canvas = document.createElement("canvas");
+
     const gl =
       canvas.getContext("webgl2", { failIfMajorPerformanceCaveat: false }) ||
       canvas.getContext("webgl", { failIfMajorPerformanceCaveat: false }) ||
       canvas.getContext("experimental-webgl");
 
-    cachedWebGLSupport = Boolean(
-      gl && typeof (gl as WebGLRenderingContext).getParameter === "function"
-    );
+    cachedWebGLSupport = Boolean(gl && "getParameter" in gl);
   } catch {
     cachedWebGLSupport = false;
   }

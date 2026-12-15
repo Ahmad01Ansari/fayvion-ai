@@ -1,7 +1,6 @@
 "use client";
 
 import { SparklesIcon, ClockIcon, ShieldCheckIcon, BlocksIcon, BotIcon } from "lucide-react";
-import { Container } from "../ui/Container";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "../ui/accordion";
 import { Badge } from "../ui/Badge";
 

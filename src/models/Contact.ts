@@ -152,6 +152,7 @@ const ContactSchema: Schema = new Schema(
 if (process.env.NODE_ENV !== "production" && mongoose.models.Contact) {
   delete mongoose.models.Contact;
 }
+
 const Contact: Model<IContact> =
   mongoose.models.Contact || mongoose.model<IContact>("Contact", ContactSchema);
 

@@ -246,6 +246,7 @@ const IndustryCard = ({ industry, index }: { industry: IndustryItem; index: numb
 
 export function IndustryBento() {
   const sectionRef = useRef<HTMLElement>(null);
+
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start end", "end start"],

@@ -1,7 +1,7 @@
 'use client';
+
 import { ReactNode } from 'react';
 import { motion, Variants } from 'framer-motion';
-import { cn } from '@/lib/utils';
 import React from 'react';
 
 type PresetType =
@@ -36,7 +36,7 @@ const defaultContainerVariants: Variants = {
   },
 };
 
-const defaultItemVariants: Variants = {
+const _defaultItemVariants: Variants = {
   hidden: { opacity: 0 },
   visible: { opacity: 1 },
 };
@@ -124,6 +124,7 @@ export function AnimatedGroup({
   preset = 'fade',
 }: AnimatedGroupProps) {
   const selectedVariants = presetVariants[preset];
+
   const containerVariants = {
     ...selectedVariants.container,
     ...variants?.container,
@@ -136,6 +137,7 @@ export function AnimatedGroup({
       }
     }
   };
+
   const itemVariants = {
     ...selectedVariants.item,
     ...variants?.item,

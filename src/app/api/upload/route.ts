@@ -4,12 +4,13 @@ import path from "path";
 import crypto from "crypto";
 import { requireActiveSession } from "@/lib/session-guard";
 
-const ALLOWED_TYPES: Record<string, string> = {
-  "image/jpeg": "jpg",
-  "image/png": "png",
-  "image/webp": "webp",
-  "image/gif": "gif",
-};
+const ALLOWED_TYPES = new Map<string, string>([
+  ["image/jpeg", "jpg"],
+  ["image/png", "png"],
+  ["image/webp", "webp"],
+  ["image/gif", "gif"],
+]);
+
 const MAX_BYTES = 5 * 1024 * 1024; // 5MB
 
 async function uploadToCloudinary(
@@ -48,6 +49,7 @@ async function uploadToCloudinary(
   }
 
   const json = await res.json();
+
   return json.secure_url || json.url || null;
 }
 
@@ -66,7 +68,8 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "No image file provided." }, { status: 400 });
     }
 
-    const ext = ALLOWED_TYPES[file.type];
+    const ext = ALLOWED_TYPES.get(file.type);
+
     if (!ext) {
       return NextResponse.json(
         { error: "Unsupported format. Use PNG, JPG, WEBP, or GIF." },
@@ -86,6 +89,7 @@ export async function POST(req: NextRequest) {
 
     // 1. Prefer Cloudinary when CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, and CLOUDINARY_API_SECRET are set
     const cloudinaryUrl = await uploadToCloudinary(buffer, file.type);
+
     if (cloudinaryUrl) {
       return NextResponse.json({ url: cloudinaryUrl, provider: "cloudinary" });
     }
@@ -96,6 +100,7 @@ export async function POST(req: NextRequest) {
       .toLowerCase()
       .replace(/[^a-z0-9-]+/g, "-")
       .slice(0, 40);
+
     const filename = `${Date.now()}-${baseName || "image"}.${ext}`;
 
     const uploadDir = path.join(process.cwd(), "public", "uploads", "blog");
@@ -105,6 +110,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ url: `/uploads/blog/${filename}`, provider: "local" });
   } catch (err: any) {
     console.error("Upload failed:", err);
+
     return NextResponse.json(
       { error: err?.message || "Upload failed." },
       { status: 500 }

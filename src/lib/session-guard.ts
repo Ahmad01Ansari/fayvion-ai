@@ -5,6 +5,7 @@ import User from "@/models/User";
 
 export async function requireActiveSession() {
   const session = await getServerSession(authOptions);
+
   if (!session || !session.user) {
     throw new Error("Unauthorized");
   }
@@ -12,6 +13,7 @@ export async function requireActiveSession() {
   if (session.user.id && session.user.id !== "env-admin") {
     await dbConnect();
     const user = await User.findById(session.user.id).select("isActive role");
+
     if (!user || !user.isActive) {
       throw new Error("Account deactivated");
     }
@@ -22,11 +24,13 @@ export async function requireActiveSession() {
 
 export async function getOptionalActiveSession() {
   const session = await getServerSession(authOptions);
+
   if (!session || !session.user) return null;
 
   if (session.user.id && session.user.id !== "env-admin") {
     await dbConnect();
     const user = await User.findById(session.user.id).select("isActive");
+
     if (!user || !user.isActive) return null;
   }
 

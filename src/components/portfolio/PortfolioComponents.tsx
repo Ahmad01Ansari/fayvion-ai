@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useState } from "react";
 import { Container } from "../ui/Container";
 import { Badge } from "../ui/Badge";
 import { motion, AnimatePresence } from "framer-motion";
@@ -13,7 +13,6 @@ import {
   Database, 
   Globe, 
   Zap,
-  Layout,
   Smartphone,
   Cloud,
   BarChart3,

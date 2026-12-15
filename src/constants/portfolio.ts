@@ -2,558 +2,479 @@ import { Project } from "@/types";
 
 export const PORTFOLIO_PROJECTS: Project[] = [
   {
-    title: "EcoDrive AI: Neural Route Optimization",
-    slug: "logistics-oracle",
-    client: "EuroTrans Group",
-    industry: "Logistics & Supply Chain",
-    description: "AI-driven route optimization platform that transformed manual logistics into an automated powerhouse.",
-    longDescription: "EuroTrans Group faced 15% yearly losses due to manual dispatching inefficiencies. We engineered EcoDrive AI, a high-performance neural engine that processes real-time traffic, fuel consumption, and driver fatigue patterns to orchestrate a global fleet with surgical precision.",
-    category: "AI & Machine Learning",
-    status: "Active",
-    services: ["AI Systems", "Cloud Architecture", "Deep Learning"],
-    techStack: ["Next.js", "Python", "PyTorch", "PostgreSQL", "AWS SageMaker"],
-    thumbnail: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&q=80&w=2000",
-    challenge: "EuroTrans was struggling with manual dispatching and inefficient routing, leading to rising fuel costs and delivery delays.",
-    solution: "We engineered a custom ERP with an AI routing engine that calculates real-time traffic, fuel efficiency, and driver availability.",
-    goals: [
-      "Reduce fuel consumption by 20% within 12 months",
-      "Automate 90% of global dispatch workflows",
-      "Implement real-time driver health monitoring"
-    ],
-    process: [
-      { step: "Data Harvesting", description: "Auditing 10 years of legacy dispatch logs to train the foundational model." },
-      { step: "Neural Training", description: "Fine-tuning PyTorch models on specific logistics edge cases." },
-      { step: "Edge Deployment", description: "Provisioning AWS SageMaker endpoints for sub-second route calculation." }
-    ],
-    results: "40% Efficiency Gain | 22% Fuel Savings | 100% Real-time Fleet Visibility",
-    metrics: [
-      { label: "Efficiency Gain", value: "40%" },
-      { label: "Fuel Savings", value: "22%" },
-      { label: "Real-time Visibility", value: "100%" },
-    ],
-    detailedResults: [
-      { title: "OPEX Reduction", count: "$2.4M", description: "Yearly operational savings through automated routing." },
-      { title: "Time to Delivery", count: "-18%", description: "Reduction in average delivery latency across 50 countries." }
-    ],
-    testimonial: {
-      quote: "FAYVION AI didn't just build an app; they built the brain of our operation. Our dispatchers now handle 5x the volume with zero stress.",
-      author: "Marcus Aurelius",
-      role: "CTO",
-      company: "EuroTrans",
-    },
-    screenshots: [],
-    timeline: "6 Months",
-    featured: true,
-  },
-  {
-    title: "Lumina: SaaS Health Intelligence",
-    slug: "lumina-saas",
-    client: "Lumina Labs",
-    industry: "Healthcare Technology",
-    description: "High-performance B2B SaaS platform for medical data analysis and collaborative research.",
-    longDescription: "Lumina Labs required a platform capable of processing genomic data while maintaining 100% HIPAA compliance. We built a high-concurrency SaaS ecosystem that allows thousands of researchers to run complex AI models on petabytes of medical data without single-point-of-failure risks.",
-    category: "Websites & SaaS Platforms",
-    services: ["Product Engineering", "UI/UX Design", "HIPAA Compliance"],
-    techStack: ["React", "Node.js", "MongoDB", "OpenAI", "Azure Data Lake"],
-    thumbnail: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&q=80&w=2000",
-    challenge: "Researchers needed a unified platform to analyze complex medical datasets and collaborate securely in real-time.",
-    solution: "We built a cloud-native SaaS platform with integrated AI analysis tools and robust HIPAA-compliant data security.",
-    goals: [
-      "Ensure 100% data residency and HIPAA compliance",
-      "Process 1TB of genomic data in under 5 minutes",
-      "Achieve SOC2 Type II certification readiness"
-    ],
-    process: [
-      { step: "Security Audit", description: "Rigorous penetration testing and data encryption layer design." },
-      { step: "SaaS Multi-tenancy", description: "Building an isolated database architecture for enterprise clients." },
-      { step: "AI Integration", description: "Embedding OpenAI models for semantic search across clinical trials." }
-    ],
-    results: "300% User Growth | 10x Processing Speed | 99.99% Uptime",
-    metrics: [
-      { label: "User Growth", value: "300%" },
-      { label: "Data Processing Speed", value: "10x" },
-      { label: "Uptime", value: "99.99%" },
-    ],
-    testimonial: {
-      quote: "The speed of our research has literally tripled. FAYVION AI's engineering is as precise as our lab work.",
-      author: "Sarah Chen",
-      role: "Head of Research",
-      company: "Lumina Labs",
-    },
-    screenshots: [],
-    timeline: "8 Months",
-    featured: true,
-  },
-  {
-    title: "EduCore: Enterprise School ERP",
-    slug: "educore-erp",
-    client: "St. Mary's Academy",
-    industry: "Education & EdTech",
-    description: "Full-scale migration of legacy school management to a modern web-based portal.",
-    longDescription: "Legacy desktop software was choking the operations of St. Mary's Academy. We executed a mission-critical digital transformation, migrating 20 years of data into a modern, multi-user ERP that handles admissions, payroll, exams, and parent communications in a single high-availability portal.",
-    category: "ERP & Enterprise Software",
+    title: "JobPilot: AI Job Matching & Application Automation",
+    slug: "jobpilot-career-automation",
+    client: "FAYVION AI Product Lab",
+    industry: "Career Tech & AI Agents",
+    category: "Career Tech & AI Agents",
     status: "Featured",
-    services: ["ERP Development", "Digital Transformation", "Database Design"],
-    techStack: ["React", "C# .NET Core", "SQL Server", "Microsoft Azure"],
-    thumbnail: "/images/industries/education.jpg",
-    challenge: "The Academy relied on outdated desktop software that caused significant administrative overhead and data silos.",
-    solution: "We executed a full-scale digital transformation, building a modern school ERP that centralized all student, staff, and financial data.",
+    publishStatus: "published",
+    order: 1,
+    description:
+      "Automated multi-portal job discovery, resume parsing, and human-in-the-loop application tracking built to eliminate repetitive portal entry.",
+    longDescription:
+      "Job seekers and placement teams lose hours every day copying the same profile details across fragmented job boards and tracking statuses in messy spreadsheets. JobPilot combines structured resume extraction, semantic role matching, Playwright-assisted form autofill, and live run telemetry into one unified workspace.",
+    realWorldProblem:
+      "Job seekers and placement teams lose hours manually tailoring resumes, filling repetitive portal forms, and tracking applications across fragmented spreadsheets.",
+    capabilities: [
+      "Automated multi-portal job discovery & semantic role matching",
+      "Structured resume extraction & ATS keyword alignment",
+      "Intelligent form autofill with human-in-the-loop batch confirmation",
+      "Live run telemetry, status pipeline & follow-up reminders",
+    ],
+    services: ["AI Systems", "Browser Automation", "Full-Stack Web"],
+    techStack: ["Next.js", "TypeScript", "Bun", "Python", "Playwright", "PostgreSQL"],
+    thumbnail:
+      "https://res.cloudinary.com/u1ujue4e/image/upload/v1797332487/fayvionai/portfolio/jobpilot-career-automation-slide-1.png",
+    screenshots: [
+      "https://res.cloudinary.com/u1ujue4e/image/upload/v1797332487/fayvionai/portfolio/jobpilot-career-automation-slide-1.png",
+      "https://res.cloudinary.com/u1ujue4e/image/upload/v1797332492/fayvionai/portfolio/jobpilot-career-automation-slide-2.png",
+      "https://res.cloudinary.com/u1ujue4e/image/upload/v1797332496/fayvionai/portfolio/jobpilot-career-automation-slide-3.png",
+    ],
+    slideshowCaptions: [
+      "JobPilot Command Dashboard — Real-time pipeline & matched roles",
+      "Live Automation Run — Supervised portal execution & status tracking",
+      "Smart Form Autofill — Structured resume & work-auth field mapping",
+    ],
+    pdfUrl: "/docs/portfolio/jobpilot-career-automation.pdf",
+    challenge:
+      "Repetitive multi-page job portal forms and scattered tracking spreadsheets caused candidate drop-off and missed follow-ups.",
+    solution:
+      "Built an end-to-end automation workspace with resume parsing, supervised Playwright autofill, and a centralized application pipeline.",
     goals: [
-      "Zero data loss during legacy database migration",
-      "Reduce administrative manual work by 70%",
-      "Enable mobile-first access for 15,000+ parents"
+      "Cut manual form entry time by over 80%",
+      "Keep human-in-the-loop approval before every submission",
+      "Centralize all application stages and follow-up telemetry",
     ],
     process: [
-      { step: "Entity Mapping", description: "Restructuring legacy tables into a modern relational schema." },
-      { step: "Portal Engineering", description: "Building accessible, high-performance dashboards for different user roles." },
-      { step: "Stress Testing", description: "Simulating 5,000 concurrent logins during exam result releases." }
+      {
+        step: "Resume & Profile Parsing",
+        description: "Extract structured experience, skills, and work-authorization answers into a canonical profile.",
+      },
+      {
+        step: "Role Discovery & Scoring",
+        description: "Rank incoming job listings against candidate skills and target role preferences.",
+      },
+      {
+        step: "Supervised Autofill & Tracking",
+        description: "Pre-fill application forms with batch confirmation and log every submission outcome.",
+      },
     ],
-    results: "95% Paperless | 30h/week Admin Saved | 100% Data Integrity",
+    results: "8x Faster Applications | 85% Manual Entry Saved | 100% Pipeline Visibility",
     metrics: [
-      { label: "Paperless Operations", value: "95%" },
-      { label: "Admin Time Saved", value: "30h/week" },
-      { label: "Data Integrity", value: "100%" },
+      { label: "Application Speed", value: "8x" },
+      { label: "Manual Entry Saved", value: "85%" },
+      { label: "Pipeline Visibility", value: "100%" },
     ],
-    testimonial: {
-      quote: "The transformation is night and day. We used to spend weekends on paperwork; now it takes seconds.",
-      author: "Fr. Thomas",
-      role: "Director",
-      company: "St. Mary's Academy",
-    },
-    screenshots: [],
-    timeline: "12 Months",
+    timeline: "Production",
     featured: true,
   },
   {
-    title: "Project Phoenix: Banking Modernization",
-    slug: "banking-modernization",
-    client: "Global Trust Bank",
-    industry: "FINTECH & BANKING",
-    description: "Legacy-to-cloud migration of a core banking system handling $5B in daily transactions.",
-    longDescription: "Global Trust Bank's 30-year-old mainframe was a bottleneck for mobile growth. We lead 'Project Phoenix'—a high-stakes migration that decomposed monolithic COBOL services into a resilient, Event-Driven Microservices architecture on AWS, ensuring 100% uptime during the transition.",
-    category: "Modernization & Migration",
-    status: "Active",
-    services: ["Cloud Migration", "Microservices Architecture", "Mainframe Modernization"],
-    techStack: ["Java Spring Boot", "Kafka", "PostgreSQL", "AWS EKS", "Terraform"],
-    thumbnail: "https://images.unsplash.com/photo-1550565118-3a14e8d0386f?auto=format&fit=crop&q=80&w=2000",
-    challenge: "A fragile mainframe architecture that prevented the bank from launching mobile-first features and scaling globally.",
-    solution: "Engineering a strangler-pattern migration that replaced legacy controllers with high-performance Java microservices.",
-    goals: [
-      "Migrate 10M+ active accounts with zero downtime",
-      "Reduce transaction processing latency by 80%",
-      "Implement real-time fraud detection at the edge"
-    ],
-    process: [
-      { step: "Mainframe Audit", description: "Mapping 4,000 legacy COBOL procedures." },
-      { step: "Pilot Migration", description: "Moving non-critical services to EKS to validate the logic." },
-      { step: "Full Cutover", description: "Simultaneous traffic routing across legacy and modern clusters." }
-    ],
-    results: "80% Latency Reduction | $10M Yearly OPEX Saved | 99.999% Reliability",
-    metrics: [
-      { label: "Latency Reduction", value: "80%" },
-      { label: "OPEX Saved", value: "$10M/yr" },
-      { label: "Reliability", value: "99.999%" },
-    ],
-    testimonial: {
-      quote: "The team at FAYVION AI handled our most critical assets with the precision of a surgical team.",
-      author: "James Wilson",
-      role: "VP Engineering",
-      company: "Global Trust Bank",
-    },
-    screenshots: [],
-    timeline: "18 Months",
-    featured: false,
-  },
-  {
-    title: "MedSync: Clinic Management OS",
-    slug: "medsync-erp",
-    client: "Healthcare First",
-    industry: "Healthcare",
-    description: "Multi-tenant ERP for specialized healthcare clinics with integrated telemedicine.",
-    longDescription: "Healthcare First clinics were operating on siloed databases. We built MedSync—a global, HIPAA-compliant operating system that orchestrates patient scheduling, electronic health records (EHR), and insurance billing in a unified cloud environment.",
-    category: "ERP & Enterprise Software",
-    services: ["Enterprise SaaS", "EHR Development", "Cloud Infrastructure"],
-    techStack: ["Next.js", "GraphQL", "Supabase", "Twilio Video", "Docker"],
-    thumbnail: "/images/industries/healthcare.jpg",
-    challenge: "Data fragmentation across 12 clinics was causing double-bookings and critical billing errors.",
-    solution: "A centralized, real-time dashboard with localized data residency for each clinic branch.",
-    goals: [
-      "Consolidate 12 fragmented databases into a single multi-tenant system",
-      "Automate insurance claim processing to reduce rejection rates",
-      "Implement a low-latency telemedicine portal for remote consultations"
-    ],
-    process: [
-      { step: "Requirement Sync", description: "On-site audits at 5 major clinic branches." },
-      { step: "Database Unified", description: "Executing a complex ETL process to clean and merge patient data." },
-      { step: "Rollout", description: "Phase-by-phase deployment with on-site staff training." }
-    ],
-    results: "40% Higher Patient Throughput | 25% Billing Error Reduction | 100% HIPAA Compliance",
-    metrics: [
-      { label: "Patient Throughput", value: "+40%" },
-      { label: "Billing Errors", value: "-25%" },
-      { label: "Compliance Score", value: "100%" },
-    ],
-    testimonial: {
-      quote: "Finally, a system that works the way doctors think. MedSync has reclaimed hours of our day from paperwork.",
-      author: "Dr. Elena Rossi",
-      role: "Chief Medical Officer",
-      company: "Healthcare First",
-    },
-    screenshots: [],
-    timeline: "10 Months",
-    featured: false,
-  },
-  {
-    title: "Aura: Luxury E-commerce Core",
-    slug: "aura-ecommerce",
-    client: "Velvet & Stone",
-    industry: "Retail & E-commerce",
-    description: "High-conversion headless commerce engine for a premium fashion house.",
-    longDescription: "Velvet & Stone needed a digital experience that matched their physical luxury stores. We built Aura—a headless commerce platform using Shopify for the backend and a custom Next.js frontend with 3D product previews and ultra-fast page transitions.",
-    category: "Websites & SaaS Platforms",
-    services: ["Headless Commerce", "3D Product Design", "Performance Optimization"],
-    techStack: ["Next.js", "Shopify Hydrogen", "Three.js", "Framer Motion", "Sanity"],
-    thumbnail: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&q=80&w=2000",
-    challenge: "A slow, generic Shopify template was devaluing the brand and causing a 60% bounce rate on product pages.",
-    solution: "A bespoke, cinema-grade commerce engine with sub-300ms page loads and interactive 3D visualizations.",
-    goals: [
-      "Achieve a 100 Lighthouse performance score",
-      "Increase mobile conversion rate by 50%",
-      "Implement interactive 3D virtual try-ons"
-    ],
-    process: [
-      { step: "Creative Direction", description: "Designing a high-fashion digital vernacular." },
-      { step: "Headless Migration", description: "Decoupling the Shopify frontend for maximum performance." },
-      { step: "3D Engineering", description: "Optimizing WebGL shaders for realistic fabric rendering." }
-    ],
-    results: "75% Increase in Revenue | 0.8s LCP | 35% Higher AOV",
-    metrics: [
-      { label: "Revenue Increase", value: "+75%" },
-      { label: "Largest Contentful Paint", value: "0.8s" },
-      { label: "Avg. Order Value", value: "+35%" },
-    ],
-    testimonial: {
-      quote: "It's the first time our online presence has actually felt as premium as our brand. The results speak for themselves.",
-      author: "Sofia Loren",
-      role: "E-commerce Director",
-      company: "Velvet & Stone",
-    },
-    screenshots: [],
-    timeline: "5 Months",
-    featured: true,
-  },
-  {
-    title: "Stride: Performance Fitness App",
-    slug: "stride-mobile",
-    client: "Titan Fitness",
-    industry: "Health & Fitness",
-    description: "Cross-platform mobile application with real-time biometric tracking.",
-    longDescription: "Stride isn't another fitness app; it's a personal data lab. We engineered a high-performance React Native app that syncs with Apple Watch and Garmin to provide real-time recovery scores using biometric data and AI coaching.",
-    category: "Mobile Applications",
-    status: "Active",
-    services: ["Mobile Engineering", "Biometric Integration", "AI Coaching"],
-    techStack: ["React Native", "Firebase", "HealthKit", "Google Fit API", "Python"],
-    thumbnail: "https://images.unsplash.com/photo-1510017803434-a899398421b3?auto=format&fit=crop&q=80&w=2000",
-    challenge: "Bridging the gap between raw biometric data and actionable training advice for athletes.",
-    solution: "A low-latency data pipeline that processes sensor data through custom AI recovery models.",
-    goals: [
-      "Achieve 4.9+ star rating on App Stores",
-      "Process 1M+ heart rate data points daily per user",
-      "Implement offline-first workout tracking"
-    ],
-    process: [
-      { step: "Sensor Integration", description: "Deep diving into iOS and Android hardware APIs." },
-      { step: "The Engine", description: "Building a Python-based backend for biometric analysis." },
-      { step: "UI Polish", description: "Prototyping 60fps animations for real-time graphs." }
-    ],
-    results: "1M+ Active Downloads | 4.9 App Store Rating | 85% Retention Rate",
-    metrics: [
-      { label: "Active Downloads", value: "1M+" },
-      { label: "App Store Rating", value: "4.9/5" },
-      { label: "Retention Rate", value: "85%" },
-    ],
-    testimonial: {
-      quote: "Stride has become the foundation of our community. The tech is invisible, but the results are everywhere.",
-      author: "Coach Mike",
-      role: "Lead Trainer",
-      company: "Titan Fitness",
-    },
-    screenshots: [],
-    timeline: "7 Months",
-    featured: false,
-  },
-  {
-    title: "Insight: Retail Intelligence Dashboard",
-    slug: "retail-analytics",
-    client: "Urban Outfitters Group",
-    industry: "Retail & Big Data",
-    description: "Real-time analytics platform for predictive inventory and trend forecasting.",
-    longDescription: "Urban Outfitters Group needed to predict fashion trends before they hit the market. We built Insight—a massive data platform that ingests social media signals, POS data, and historical records to forecast inventory needs with 90% accuracy.",
-    category: "Data & Analytics",
-    services: ["Big Data Engineering", "Predictive Analytics", "Dashboard Design"],
-    techStack: ["Snowflake", "dbt", "Tableau", "Python", "Apache Spark"],
-    thumbnail: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=2000",
-    challenge: "Massive data silos preventing the inventory team from making data-driven stocking decisions.",
-    solution: "A unified Snowflake data warehouse with real-time predictive dashboards.",
-    goals: [
-      "Unify 50+ disparate data sources into Snowflake",
-      "Achieve 90% accuracy in stock-out forecasting",
-      "Reduce excess inventory write-offs by $5M/yr"
-    ],
-    process: [
-      { step: "Data Pipeline", description: "Engineering robust ETL flows using Spark and dbt." },
-      { step: "Predictive Modeling", description: "Training time-series models on historical sales cycles." },
-      { step: "Visualization", description: "Designing intuitive Tableau dashboards for non-technical buyers." }
-    ],
-    results: "90% Forecast Accuracy | $6M Inventory Saved | Real-time Global Triage",
-    metrics: [
-      { label: "Forecast Accuracy", value: "90%" },
-      { label: "Capital Saved", value: "$6M/yr" },
-      { label: "Dashboard Latency", value: "<2s" },
-    ],
-    testimonial: {
-      quote: "Insight has completely removed the guesswork from our planning. We now stock with confidence.",
-      author: "Rachel Green",
-      role: "Director of Merchandising",
-      company: "Urban Group",
-    },
-    screenshots: [],
-    timeline: "9 Months",
-    featured: true,
-  },
-  {
-    title: "CyberPortal: Gov Modernization",
-    slug: "public-service-portal",
-    client: "City of New York",
-    industry: "Public Sector",
-    description: "Modernizing a city-wide public service portal for 8 million citizens.",
-    longDescription: "The legacy public service portal was down 30% of the time. We lead the complete overhaul, building a resilient, multi-cloud portal that handles everything from tax payments to building permits with bank-grade security and zero downtime.",
-    category: "Modernization & Migration",
+    title: "Omnicast AI: Audio & Content Repurposing Engine",
+    slug: "omnicast-ai-media-engine",
+    client: "Digital Media & Creator Teams",
+    industry: "Media & Content AI",
+    category: "Media & Content AI",
     status: "Featured",
-    services: ["Cloud Infrastructure", "API Design", "Security Engineering"],
-    techStack: ["Go", "Kubernetes", "Next.js", "Redis", "Cloudflare"],
-    thumbnail: "/images/industries/startups.jpg",
-    challenge: "Frequent outages and high security risks in the city's critical public infrastructure.",
-    solution: "A Go-based microservices architecture running on a geo-distributed Kubernetes cluster.",
+    publishStatus: "published",
+    order: 2,
+    description:
+      "Multi-modal AI pipeline that transforms hour-long recordings into speaker-diarized transcripts, chapters, clips, and tone-matched drafts.",
+    longDescription:
+      "Podcasts, webinars, and founder interviews hold high-signal insights, but manual editing and repurposing routinely takes 3–5 days. Omnicast AI automates chunked media ingestion, speaker diarization, semantic topic segmentation, and voice-preserving synthesis into one review workspace.",
+    realWorldProblem:
+      "Turning hour-long podcasts, interviews, and webinars into social clips, newsletters, and show notes takes editorial teams 3–5 days and loses the speaker's natural voice.",
+    capabilities: [
+      "Chunked media ingestion with speaker-diarized transcription",
+      "Semantic topic segmentation & high-retention hook detection",
+      "Tone-preserving LinkedIn, X, and newsletter draft synthesis",
+      "Side-by-side timestamped editor review & scheduled export",
+    ],
+    services: ["Multi-Modal AI", "LLM Pipelines", "Cloud Architecture"],
+    techStack: ["Next.js", "Python", "Whisper ASR", "LLMs", "FFmpeg", "Cloud Storage"],
+    thumbnail:
+      "https://res.cloudinary.com/u1ujue4e/image/upload/v1797333945/fayvionai/portfolio/omnicast-real-slide-1.webp",
+    screenshots: [
+      "https://res.cloudinary.com/u1ujue4e/image/upload/v1797333945/fayvionai/portfolio/omnicast-real-slide-1.webp",
+      "https://res.cloudinary.com/u1ujue4e/image/upload/v1797333947/fayvionai/portfolio/omnicast-real-slide-2.webp",
+      "https://res.cloudinary.com/u1ujue4e/image/upload/v1797333953/fayvionai/portfolio/omnicast-real-slide-3.webp",
+    ],
+    slideshowCaptions: [
+      "Omnicast Media Showcase — Multi-Modal Pipeline Preview",
+      "Audio Waveform & Recording Ingestion Stage",
+      "AI Narration & Diarized Synthesis Waveform",
+    ],
+    pdfUrl: "/docs/portfolio/omnicast-ai-media-engine.pdf",
+    challenge:
+      "Long-form audio/video files timed out in standard web uploads, and generic LLM summaries erased the speaker's authentic voice.",
+    solution:
+      "Engineered chunked cloud uploads, async ASR diarization workers, and topic-segmented prompts anchored to the speaker's phrasing.",
     goals: [
-      "Achieve 99.99% system availability",
-      "Ensure compliant access for 8M citizens",
-      "Implement FIPS-compliant encryption for all user data"
+      "Compress multi-day post-production into under 8 minutes",
+      "Preserve speaker attribution and authentic vocabulary",
+      "Deliver ready-to-publish multi-channel drafts in one review UI",
     ],
     process: [
-      { step: "Scale Audit", description: "Analyzing 10k requests/second traffic spikes." },
-      { step: "Resilient Design", description: "Building circuit breakers and high-availability clusters." },
-      { step: "Security Hardening", description: "Implementing Zero Trust architecture for administrative access." }
+      {
+        step: "Chunked Ingestion & ASR",
+        description: "Stream large audio/video files to object storage and generate timestamped diarized transcripts.",
+      },
+      {
+        step: "Semantic Chaptering",
+        description: "Identify standalone stories, topic shifts, and high-retention hooks automatically.",
+      },
+      {
+        step: "Voice-Preserving Synthesis",
+        description: "Draft LinkedIn posts, newsletters, and show notes constrained to the speaker's actual tone.",
+      },
     ],
-    results: "100% Uptime | 90% Faster Access | $1.2M Hardware Saved",
+    results: "Under 8m Turnaround | 5x Editorial Output | 94% Voice Fidelity",
     metrics: [
-      { label: "Uptime", value: "100%" },
-      { label: "System Speed", value: "+90%" },
-      { label: "Infrastructure Cost", value: "-40%" },
+      { label: "Turnaround Time", value: "< 8m" },
+      { label: "Editorial Output", value: "5x" },
+      { label: "Voice Fidelity", value: "94%" },
     ],
-    testimonial: {
-      quote: "FAYVION AI didn't just fix a website; they restored trust between the city and its citizens.",
-      author: "Bill de Blasio",
-      role: "Ex-Mayor",
-      company: "The City of New York",
-    },
-    screenshots: [],
-    timeline: "14 Months",
-    featured: false,
-  },
-  {
-    title: "Nova: Web3 Wallet MVP",
-    slug: "crypto-wallet-mvp",
-    client: "Nova Finance",
-    industry: "Blockchain & DeFi",
-    description: "High-security non-custodial crypto wallet for the multi-chain ecosystem.",
-    longDescription: "Nova Finance needed an MVP that could compete with major players. We built a high-security, non-custodial wallet with native swap capabilities and integrated fiat-onramps in just 12 weeks.",
-    category: "Startup MVPs",
-    services: ["Blockchain Engineering", "MVP Development", "Security Architecture"],
-    techStack: ["React Native", "ethers.js", "Solidity", "Node.js", "Web3Auth"],
-    thumbnail: "/images/industries/finance.png",
-    challenge: "Complex seed-phrase management was preventing non-crypto users from entering the market.",
-    solution: "Implementation of MPC (Multi-Party Computation) for social login seedless wallet recovery.",
-    goals: [
-      "Ship a production-ready MVP in under 90 days",
-      "Support 5+ EVM-compatible chains at launch",
-      "Implement one-click social recovery for wallets"
-    ],
-    process: [
-      { step: "Seedless Logic", description: "Engineering the MPC recovery flow with Web3Auth." },
-      { step: "Smart Contracts", description: "Auditing and deploying swap-aggregator contracts." },
-      { step: "The Sprint", description: "12 weeks of high-velocity development and bi-weekly testing." }
-    ],
-    results: "100k+ Users in 1 Month | $2M TVL | Successful Seed Round",
-    metrics: [
-      { label: "User Acquisition", value: "100k+" },
-      { label: "Total Value Locked", value: "$2M" },
-      { label: "Time to Market", value: "12 Weeks" },
-    ],
-    testimonial: {
-      quote: "They move at the speed of crypto. We went from idea to fundable MVP in exactly 3 months.",
-      author: "Alex Thompson",
-      role: "Founder",
-      company: "Nova Finance",
-    },
-    screenshots: [],
-    timeline: "3 Months",
-    featured: false,
-  },
-  {
-    title: "HireStream: HR Automation",
-    slug: "recruitment-automation",
-    client: "Apex Global",
-    industry: "HR Tech",
-    description: "AI-driven recruitment pipeline that automates resume screening and interview scheduling.",
-    longDescription: "Apex Global's HR team was overwhelmed with 5,000+ monthly applications. We built HireStream—an automation platform that uses NLP to score resumes, conducts initial AI video screenings, and syncs calendars automatically.",
-    category: "Automation & RPA",
-    services: ["Intelligent Automation", "NLP Engineering", "SaaS Development"],
-    techStack: ["Python", "TensorFlow", "React", "PostgreSQL", "Google Calendar API"],
-    thumbnail: "https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?auto=format&fit=crop&q=80&w=2000",
-    challenge: "A 45-day average time-to-hire was causing Apex to lose top talent to competitors.",
-    solution: "An autonomous screening layer that filters the top 5% of candidates in minutes.",
-    goals: [
-      "Reduce time-to-hire by 50%",
-      "Automate 100% of resume screening work",
-      "Eliminate interview scheduling back-and-forth"
-    ],
-    process: [
-      { step: "NLP Training", description: "Labeling 10k resumes to train precision screening models." },
-      { step: "API Engineering", description: "Integrating deeply with Gmail and Outlook calendars." },
-      { step: "User Testing", description: "Iterating on candidate experience to ensure low drop-off." }
-    ],
-    results: "50% Faster Hiring | 90% Candidate Satisfaction | $500k/yr Saved",
-    metrics: [
-      { label: "Hiring Speed", value: "+50%" },
-      { label: "Admin Work", value: "-90%" },
-      { label: "Cost Per Hire", value: "-40%" },
-    ],
-    testimonial: {
-      quote: "The quality of our hires has actually gone up while our workload has disappeared. Truly revolutionary.",
-      author: "Kevin Hart",
-      role: "Head of Talent",
-      company: "Apex Global",
-    },
-    screenshots: [],
-    timeline: "6 Months",
-    featured: false,
-  },
-  {
-    title: "LexiScan: Legal Document AI",
-    slug: "legal-document-automation",
-    client: "Partners & Co.",
-    industry: "Legal & Professional Services",
-    description: "AI platform for automated contract review and risk assessment.",
-    longDescription: "Reviewing 500-page contracts used to take a team of junior lawyers three days. We built LexiScan—an AI platform that extracts key clauses, highlights risks, and generates summary reports in under 10 seconds.",
-    category: "AI & Machine Learning",
-    services: ["NLP Architecture", "LLM Integration", "Enterprise Software"],
-    techStack: ["Python", "FastAPI", "OpenAI GPT-4", "Pinecone", "React"],
-    thumbnail: "https://images.unsplash.com/photo-1589254065878-42c9da997008?auto=format&fit=crop&q=80&w=2000",
-    challenge: "Human error in manual contract review was leading to significant legal risks for the firm.",
-    solution: "A RAG-powered (Retrieval-Augmented Generation) document analysis system.",
-    goals: [
-      "Identify 10 main risk types with 98% accuracy",
-      "Reduce manual review time by 95%",
-      "Support automatic summarization of 50k+ precedents"
-    ],
-    process: [
-      { step: "Embeddings", description: "Creating a vector database of legal precedents in Pinecone." },
-      { step: "Logic Layer", description: "Engineering prompts and guardrails for GPT-4 analysis." },
-      { step: "The Portal", description: "Designing a high-focus reading UI for legal professionals." }
-    ],
-    results: "98% Detection Accuracy | 10s Review Time | $1M/yr Saved",
-    metrics: [
-      { label: "Risk Detection", value: "98%" },
-      { label: "Review Time", value: "<10s" },
-      { label: "Productivity", value: "10x" },
-    ],
-    testimonial: {
-      quote: "It's like having a senior partner verify every single clause in real-time. Unmatched precision.",
-      author: "Harvey Specter",
-      role: "Managing Partner",
-      company: "Partners & Co.",
-    },
-    screenshots: [],
-    timeline: "5 Months",
+    timeline: "Production",
     featured: true,
   },
   {
-    title: "FactoryMind: IoT Dashboard",
-    slug: "industrial-iot",
-    client: "TechMech Solutions",
-    industry: "Manufacturing",
-    description: "Real-time industrial IoT monitoring and predictive maintenance system.",
-    longDescription: "TechMech Solutions was suffering from unexpected factory outages. We built FactoryMind—a high-concurrency IoT platform that streams data from 5,000 machines and predicts failures 48 hours in advance.",
-    category: "Data & Analytics",
-    services: ["IoT Engineering", "Real-time Stream Processing", "Industrial ERP"],
-    techStack: ["Node.js", "InfluxDB", "MQTT", "React", "Grafana API"],
-    thumbnail: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=2000",
-    challenge: "Each hour of machine downtime was costing the factory over $50,000 in lost revenue.",
-    solution: "A low-latency MQTT data pipeline with real-time anomaly detection models.",
+    title: "EstateIQ: Real Estate AI Lead & Visit Agent",
+    slug: "estateiq-proptech-agent",
+    client: "PropTech & Brokerage Teams",
+    industry: "Real Estate & PropTech",
+    category: "Real Estate & PropTech",
+    status: "Active",
+    publishStatus: "published",
+    order: 3,
+    description:
+      "24/7 conversational AI agent that qualifies buyer intent, matches property inventory, schedules site visits, and syncs structured notes to CRM.",
+    longDescription:
+      "Property leads go cold within 30 minutes when agents cannot reply after hours. EstateIQ engages buyers immediately across web and messaging, qualifies budget, locality, and timeline naturally, checks live inventory, and books confirmed site visits directly into the sales calendar.",
+    realWorldProblem:
+      "Property inquiries arriving after business hours go cold within 30 minutes when agents cannot respond instantly, qualify budget/location, and book site visits.",
+    capabilities: [
+      "24/7 conversational buyer qualification across web & messaging",
+      "Live property inventory matching by budget, BHK & locality",
+      "Automated calendar slot booking for physical or virtual tours",
+      "Structured CRM lead scoring & instant agent handoff briefs",
+    ],
+    services: ["Conversational AI", "CRM Integration", "Backend APIs"],
+    techStack: ["FastAPI", "Python", "OpenAI", "PostgreSQL", "Calendar API", "CRM Sync"],
+    thumbnail:
+      "https://res.cloudinary.com/u1ujue4e/image/upload/v1797332510/fayvionai/portfolio/estateiq-proptech-agent-slide-1.png",
+    screenshots: [
+      "https://res.cloudinary.com/u1ujue4e/image/upload/v1797332510/fayvionai/portfolio/estateiq-proptech-agent-slide-1.png",
+      "https://res.cloudinary.com/u1ujue4e/image/upload/v1797332513/fayvionai/portfolio/estateiq-proptech-agent-slide-2.png",
+      "https://res.cloudinary.com/u1ujue4e/image/upload/v1797332515/fayvionai/portfolio/estateiq-proptech-agent-slide-3.png",
+    ],
+    slideshowCaptions: [
+      "EstateIQ Overview — Eliminating After-Hours Lead Leakage",
+      "Core Capabilities — Buyer Qualification & Calendar Booking",
+      "Architecture & Impact — Sub-3s response & 3.2x visit lift",
+    ],
+    pdfUrl: "/docs/portfolio/estateiq-proptech-agent.pdf",
+    challenge:
+      "Sales teams missed high-intent evening and weekend inquiries and spent hours sorting unqualified chat transcripts.",
+    solution:
+      "Deployed a tool-calling PropTech agent backed by live property inventory, calendar availability, and automatic CRM upsert.",
     goals: [
-      "Monitor 5,000+ sensors with <100ms latency",
-      "Predict machine failure with 85% confidence",
-      "Automate maintenance tickets via Jira integration"
+      "Respond to 100% of after-hours inquiries in under 3 seconds",
+      "Qualify budget, locality, and move-in timeline automatically",
+      "Book verified site visits straight onto agent calendars",
     ],
     process: [
-      { step: "Sensor Integration", description: "Deploying MQTT gateways across the factory floor." },
-      { step: "Stream Processing", description: "Engineering the InfluxDB core for time-series data." },
-      { step: "UI/UX", description: "Designing high-contrast dashboards for floor managers." }
+      {
+        step: "Intent & Slot Extraction",
+        description: "Capture buyer criteria progressively across natural conversational turns.",
+      },
+      {
+        step: "Inventory & Calendar Routing",
+        description: "Match active listings and check real-time slot availability via tool calls.",
+      },
+      {
+        step: "CRM Handoff Brief",
+        description: "Push scored lead profiles and visit confirmations directly to the sales pipeline.",
+      },
     ],
-    results: "90% Downtime Reduction | 85% Prediction Accuracy | $2M Revenue Saved",
+    results: "< 3s Response Latency | 100% After-Hours Capture | 3.2x Visit Booking Lift",
     metrics: [
-      { label: "Downtime Reduction", value: "90%" },
-      { label: "Prediction Accuracy", value: "85%" },
-      { label: "MTTR Reduction", value: "-50%" },
+      { label: "Response Latency", value: "< 3s" },
+      { label: "After-Hours Capture", value: "100%" },
+      { label: "Visit Booking Lift", value: "3.2x" },
     ],
-    testimonial: {
-      quote: "We don't react to problems anymore; we prevent them. FactoryMind is the heartbeat of our facility.",
-      author: "Elon Tusk",
-      role: "Plant Manager",
-      company: "TechMech",
-    },
-    screenshots: [],
-    timeline: "11 Months",
+    timeline: "Production",
     featured: false,
   },
   {
-    title: "SwiftStock: Inventory AI",
-    slug: "inventory-management",
-    client: "Retail Pulse",
-    industry: "Retail & Distribution",
-    description: "Autonomous inventory management and supply chain forecasting.",
-    longDescription: "Retail Pulse needed to eliminate stock-outs across 100+ warehouses. We built SwiftStock—an AI ERP that automatically orchestrates transfers and orders based on real-time demand signals and predictive cycles.",
-    category: "ERP & Enterprise Software",
-    services: ["Supply Chain Architecture", "AI Forecasting", "Enterprise ERP"],
-    techStack: ["Django", "Python", "React", "Redis", "Celery"],
-    thumbnail: "https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&q=80&w=2000",
-    challenge: "Poor distribution was causing stock-outs in 20% of locations while others were overstocked.",
-    solution: "A central 'Control Tower' that handle 100% of the movement logic via AI.",
+    title: "Musica: Offline-First Audio & Mobile Architecture",
+    slug: "musica-offline-audio",
+    client: "Consumer Audio Platform",
+    industry: "Mobile & Streaming Audio",
+    category: "Mobile & Streaming Audio",
+    status: "Active",
+    publishStatus: "published",
+    order: 4,
+    description:
+      "Local-first Android and PWA audio architecture featuring Room DB caching, adaptive ring-buffering, and low-battery background playback.",
+    longDescription:
+      "Mobile listeners frequently pass through dead zones and congested networks. Musica was engineered around a strict local-first architecture where Room / IndexedDB serves as the single source of truth, paired with adaptive track prefetching and battery-conscious background sync.",
+    realWorldProblem:
+      "Conventional audio apps stutter on flaky cellular networks, lose playback queues offline, and drain battery through aggressive background polling.",
+    capabilities: [
+      "Local-first Room / IndexedDB single-source-of-truth playback",
+      "Adaptive ring-buffering for instant zero-gap track transitions",
+      "Offline playlist caching & deterministic background sync",
+      "Low-wake-lock audio service engineered for older devices",
+    ],
+    services: ["Android Engineering", "PWA Development", "Audio Streaming"],
+    techStack: ["Kotlin", "Android Room", "SvelteKit PWA", "WorkManager", "ExoPlayer"],
+    thumbnail:
+      "https://res.cloudinary.com/u1ujue4e/image/upload/v1797333933/fayvionai/portfolio/musica-real-slide-1.png",
+    screenshots: [
+      "https://res.cloudinary.com/u1ujue4e/image/upload/v1797333933/fayvionai/portfolio/musica-real-slide-1.png",
+      "https://res.cloudinary.com/u1ujue4e/image/upload/v1797333938/fayvionai/portfolio/musica-real-slide-2.png",
+      "https://res.cloudinary.com/u1ujue4e/image/upload/v1797333941/fayvionai/portfolio/musica-real-slide-3.png",
+    ],
+    slideshowCaptions: [
+      "Musica Home & Discovery — Real Mobile App UI",
+      "Gapless Audio Player & Synced Lyrics — Real App UI",
+      "Offline Library & Playlist Cache — Real App UI",
+    ],
+    pdfUrl: "/docs/portfolio/musica-offline-audio.pdf",
+    challenge:
+      "Playback queues lagged when switching tracks on weak connections and background retries drained battery on mid-range phones.",
+    solution:
+      "Rebuilt the client around local-first Room persistence, bounded chunk prefetching, and battery-aware WorkManager sync.",
     goals: [
-      "Zero stock-outs for core products",
-      "Automate 100% of inter-warehouse transfers",
-      "Reduce dead stock by 30% in 6 months"
+      "Eliminate track-transition stutter on 3G/unstable networks",
+      "Guarantee 100% offline playlist and queue availability",
+      "Reduce background wake-lock battery drain",
     ],
     process: [
-      { step: "Logistics Audit", description: "Mapping the transfer bottlenecks in the current fleet." },
-      { step: "Logic Implementation", description: "Building the AI transfer engine in Django." },
-      { step: "Scale Up", description: "Stress testing across 100 simultaneous warehouse nodes." }
+      {
+        step: "Local-First Persistence",
+        description: "Bind UI and queue state directly to reactive local database streams.",
+      },
+      {
+        step: "Adaptive Ring-Buffering",
+        description: "Prefetch upcoming audio chunks in bounded windows to avoid radio wake spikes.",
+      },
+      {
+        step: "Deterministic Outbox Sync",
+        description: "Flush play history and playlist edits only under healthy network/battery conditions.",
+      },
     ],
-    results: "Zero Stock-outs | 30% Dead Stock Reduction | 40% Faster Logistics",
+    results: "Instant Track Switch | 100% Offline Reliability | -38% Battery Overhead",
     metrics: [
-      { label: "Stock-out Rate", value: "0%" },
-      { label: "Dead Stock", value: "-30%" },
-      { label: "Logistics Speed", value: "+40%" },
+      { label: "Track Switch", value: "Instant" },
+      { label: "Offline Reliability", value: "100%" },
+      { label: "Battery Overhead", value: "-38%" },
     ],
-    testimonial: {
-      quote: "For the first time in years, our shelves are always full and our waste is at zero. Perfect engineering.",
-      author: "Michael Scott",
-      role: "Regional Manager",
-      company: "Retail Pulse",
-    },
-    screenshots: [],
-    timeline: "8 Months",
+    timeline: "Production",
+    featured: false,
+  },
+  {
+    title: "RestroFlow: Smart QR Ordering & Kitchen POS",
+    slug: "restroflow-hospitality-pos",
+    client: "Hospitality & Multi-Outlet Dining",
+    industry: "Hospitality & Restaurant",
+    category: "Hospitality & Restaurant",
+    status: "Active",
+    publishStatus: "published",
+    order: 5,
+    description:
+      "End-to-end restaurant operations platform unifying QR table ordering, live Kitchen Display (KDS) routing, billing, and ingredient stock.",
+    longDescription:
+      "Busy dining rooms break down when paper tickets, table edits, and inventory live in disconnected tools. RestroFlow connects guest QR ordering directly to station-filtered Kitchen Display screens, split GST billing, and real-time ingredient deduction.",
+    realWorldProblem:
+      "Peak-hour dining rooms suffer from misheard table orders, delayed kitchen tickets, and disconnected billing/inventory spreadsheets.",
+    capabilities: [
+      "Contactless QR table ordering with real-time menu availability",
+      "Live Kitchen Display System (KDS) routing by prep station",
+      "Split billing, GST/tax invoicing & table turnover tracking",
+      "Ingredient-level stock deduction & low-stock alerts",
+    ],
+    services: ["Full-Stack Web", "POS & KDS", "Real-Time Systems"],
+    techStack: ["Next.js", "TypeScript", "MongoDB", "WebSockets", "Tailwind CSS"],
+    thumbnail:
+      "https://res.cloudinary.com/u1ujue4e/image/upload/v1797332529/fayvionai/portfolio/restroflow-hospitality-pos-slide-1.png",
+    screenshots: [
+      "https://res.cloudinary.com/u1ujue4e/image/upload/v1797332529/fayvionai/portfolio/restroflow-hospitality-pos-slide-1.png",
+      "https://res.cloudinary.com/u1ujue4e/image/upload/v1797332531/fayvionai/portfolio/restroflow-hospitality-pos-slide-2.png",
+      "https://res.cloudinary.com/u1ujue4e/image/upload/v1797332534/fayvionai/portfolio/restroflow-hospitality-pos-slide-3.png",
+    ],
+    slideshowCaptions: [
+      "RestroFlow Overview — Eliminating Peak-Hour Order Errors",
+      "Core Capabilities — QR Ordering, KDS Routing & Split Billing",
+      "Architecture & Impact — 99.4% order accuracy & faster table turns",
+    ],
+    pdfUrl: "/docs/portfolio/restroflow-hospitality-pos.pdf",
+    challenge:
+      "Manual order-taking during dinner rushes caused wrong modifiers, slow kitchen handoffs, and end-of-night inventory mismatches.",
+    solution:
+      "Built a unified QR ordering, station-routed KDS, and automated stock/billing engine with sub-second ticket updates.",
+    goals: [
+      "Achieve near-zero order modifier errors",
+      "Route kitchen tickets to grill, bar, and dessert stations in under 1 second",
+      "Automate daily ingredient deduction and tax invoicing",
+    ],
+    process: [
+      {
+        step: "Table & Menu Synchronization",
+        description: "Guests scan table QR codes showing live item availability and modifiers.",
+      },
+      {
+        step: "Station-Based KDS Routing",
+        description: "Split incoming orders automatically to the right kitchen prep screens.",
+      },
+      {
+        step: "Billing & Stock Reconciliation",
+        description: "Close tables with split payments while updating ingredient stock in real time.",
+      },
+    ],
+    results: "99.4% Order Accuracy | +28% Table Turnover | < 1s Ticket Latency",
+    metrics: [
+      { label: "Order Accuracy", value: "99.4%" },
+      { label: "Table Turnover", value: "+28%" },
+      { label: "Ticket Latency", value: "< 1s" },
+    ],
+    timeline: "Production",
+    featured: false,
+  },
+  {
+    title: "CommerceCore: E-Commerce & Inventory OS",
+    slug: "commercecore-ecommerce-suite",
+    client: "Retail & D2C Commerce Brands",
+    industry: "E-Commerce & Retail",
+    category: "E-Commerce & Retail",
+    status: "Featured",
+    publishStatus: "published",
+    order: 6,
+    description:
+      "High-conversion storefront paired with real-time multi-warehouse SKU reservation, automated GST invoicing, and restock analytics.",
+    longDescription:
+      "Growing e-commerce teams often outgrow disconnected storefront plugins and manual stock spreadsheets, leading to oversold SKUs and fulfillment delays. CommerceCore unifies an edge-fast Next.js storefront with atomic inventory reservation, order fulfillment workflows, and live margin analytics.",
+    realWorldProblem:
+      "Growing retail brands struggle with overselling out-of-stock SKUs, slow storefront loads, and manual reconciliation across orders, warehouses, and invoices.",
+    capabilities: [
+      "Edge-fast product catalog, variant filtering & instant checkout",
+      "Real-time multi-warehouse SKU reservation & stock ledger",
+      "Automated order fulfillment, returns & GST invoice generation",
+      "Live revenue, margin & restock forecasting dashboard",
+    ],
+    services: ["E-Commerce Engineering", "Inventory SaaS", "Payment Integration"],
+    techStack: ["Next.js", "TypeScript", "MongoDB", "Cloudinary", "Stripe / Razorpay"],
+    thumbnail:
+      "https://res.cloudinary.com/u1ujue4e/image/upload/v1797332540/fayvionai/portfolio/commercecore-ecommerce-suite-slide-1.png",
+    screenshots: [
+      "https://res.cloudinary.com/u1ujue4e/image/upload/v1797332540/fayvionai/portfolio/commercecore-ecommerce-suite-slide-1.png",
+      "https://res.cloudinary.com/u1ujue4e/image/upload/v1797332542/fayvionai/portfolio/commercecore-ecommerce-suite-slide-2.png",
+      "https://res.cloudinary.com/u1ujue4e/image/upload/v1797332545/fayvionai/portfolio/commercecore-ecommerce-suite-slide-3.png",
+    ],
+    slideshowCaptions: [
+      "CommerceCore Overview — Zero-Oversell E-Commerce & Stock OS",
+      "Core Capabilities — Atomic SKU Ledger & Automated Fulfillment",
+      "Architecture & Impact — 1.4s checkout & 25h/week ops saved",
+    ],
+    pdfUrl: "/docs/portfolio/commercecore-ecommerce-suite.pdf",
+    challenge:
+      "Concurrent flash-sale checkouts oversold inventory while operations staff reconciled invoices and warehouse counts manually.",
+    solution:
+      "Engineered atomic SKU stock reservations, automated order-to-invoice pipelines, and a unified storefront + ops dashboard.",
+    goals: [
+      "Eliminate overselling during concurrent checkout spikes",
+      "Keep storefront and checkout transitions under 1.5 seconds",
+      "Automate warehouse stock updates and tax invoice generation",
+    ],
+    process: [
+      {
+        step: "Storefront & Variant Engine",
+        description: "Deliver CDN-cached product pages with instant attribute and price filtering.",
+      },
+      {
+        step: "Atomic Stock Reservation",
+        description: "Lock SKU quantities transactionally during checkout to prevent race conditions.",
+      },
+      {
+        step: "Fulfillment & Margin Analytics",
+        description: "Generate dispatch labels, GST invoices, and low-stock reorder alerts automatically.",
+      },
+    ],
+    results: "0% Oversell Incidents | 1.4s Checkout Speed | 25h/week Ops Saved",
+    metrics: [
+      { label: "Oversell Incidents", value: "0%" },
+      { label: "Checkout Speed", value: "1.4s" },
+      { label: "Ops Time Saved", value: "25h/wk" },
+    ],
+    timeline: "Production",
+    featured: true,
+  },
+  {
+    title: "Enterprise RPA & AI Automation Suite",
+    slug: "enterprise-rpa-automation",
+    client: "US-Based Enterprise & RevOps Clients",
+    industry: "Enterprise Automation & RPA",
+    category: "Enterprise Automation & RPA",
+    status: "Active",
+    publishStatus: "published",
+    order: 7,
+    description:
+      "Production Robocorp, Python, Power Automate, Docling, and HubSpot CRM automation clearing multi-shift ASN, SAP, and document backlogs.",
+    longDescription:
+      "Enterprise finance, automotive supply-chain, and RevOps teams lose hundreds of hours to brittle UI bots and manual data entry across SAP, ASN portals, PDFs, and HubSpot. We engineered API-first Robocorp and Python pipelines paired with AI document extraction and dead-letter recovery.",
+    realWorldProblem:
+      "Enterprise finance, automotive, and RevOps teams waste multiple shifts on repetitive ASN error resolution, SAP coding, contract parsing, and CRM sync.",
+    capabilities: [
+      "API-first Robocorp & Python bots with UI fallback for legacy ERPs",
+      "ASN error recovery, SAP coding & automated AP invoice matching",
+      "Docling-powered contract & policy extraction with RAG Q&A",
+      "Bidirectional HubSpot deal-stage, invoice & analytics sync",
+    ],
+    services: ["Intelligent RPA", "Document AI", "CRM Automation"],
+    techStack: ["Robocorp", "Python", "Power Automate", "Docling", "HubSpot API"],
+    thumbnail:
+      "https://res.cloudinary.com/u1ujue4e/image/upload/v1797332549/fayvionai/portfolio/enterprise-rpa-automation-slide-1.png",
+    screenshots: [
+      "https://res.cloudinary.com/u1ujue4e/image/upload/v1797332549/fayvionai/portfolio/enterprise-rpa-automation-slide-1.png",
+      "https://res.cloudinary.com/u1ujue4e/image/upload/v1797332551/fayvionai/portfolio/enterprise-rpa-automation-slide-2.png",
+      "https://res.cloudinary.com/u1ujue4e/image/upload/v1797332554/fayvionai/portfolio/enterprise-rpa-automation-slide-3.png",
+    ],
+    slideshowCaptions: [
+      "Enterprise RPA Overview — API-First Bots & Zero Backlogs",
+      "Core Capabilities — ASN/SAP, Docling & HubSpot CRM Sync",
+      "Architecture & Impact — 80% less bot maintenance & 24/7 SLA",
+    ],
+    pdfUrl: "/docs/portfolio/enterprise-rpa-automation.pdf",
+    challenge:
+      "Brittle UI-only bots broke after minor portal updates, leaving multi-shift ASN and invoice backlogs for operations teams.",
+    solution:
+      "Replaced fragile selectors with API-first Python/Robocorp workers, Pydantic-validated AI document extraction, and idempotent retry queues.",
+    goals: [
+      "Clear multi-shift ASN and AP invoice backlogs automatically",
+      "Reduce bot maintenance overhead after ERP updates",
+      "Unify HubSpot deal stages, invoicing, and leadership dashboards",
+    ],
+    process: [
+      {
+        step: "Queue & Schema Extraction",
+        description: "Parse incoming PDFs, emails, and ERP alerts into validated JSON payloads.",
+      },
+      {
+        step: "API-First + Robocorp Execution",
+        description: "Run direct REST/SAP mutations first, falling back to Robocorp only for legacy screens.",
+      },
+      {
+        step: "Audit Trail & Alerting",
+        description: "Log every transaction with exception screenshots and instant replay support.",
+      },
+    ],
+    results: "100% Backlog Cleared | -80% Bot Maintenance | 24/7 Processing SLA",
+    metrics: [
+      { label: "Backlog Cleared", value: "100%" },
+      { label: "Bot Maintenance", value: "-80%" },
+      { label: "Processing SLA", value: "24/7" },
+    ],
+    timeline: "Production",
     featured: false,
   },
 ];

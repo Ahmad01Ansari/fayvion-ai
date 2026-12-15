@@ -3,7 +3,6 @@
 import { Project } from "@/types";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import { motion } from "framer-motion";
 import React from "react";
 

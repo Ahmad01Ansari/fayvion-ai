@@ -22,10 +22,12 @@ export function CategoryNavigation({ activeCategory }: {
 
   const onCategoryChange = (id: string) => {
     const params = new URLSearchParams(searchParams.toString());
+
     if (id === "all") params.delete("category");
     else params.set("category", id);
     router.push(`/blog?${params.toString()}`, { scroll: false });
   };
+
   return (
     <div className="flex items-center gap-4 py-8 mb-16 overflow-x-auto no-scrollbar scroll-smooth border-b border-white/5 sticky top-24 bg-obsidian z-40 backdrop-blur-md bg-opacity-80">
       <div className="container mx-auto px-6 flex items-center gap-4">

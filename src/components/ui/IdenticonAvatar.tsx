@@ -22,10 +22,12 @@ const PALETTE = [
 
 function hashString(input: string): number {
   let hash = 2166136261;
+
   for (let i = 0; i < input.length; i++) {
     hash ^= input.charCodeAt(i);
     hash = Math.imul(hash, 16777619);
   }
+
   return hash >>> 0;
 }
 
@@ -57,12 +59,15 @@ export function IdenticonAvatar({
 
   // Build 5x5 symmetric grid (columns 0..2 mirrored to 4..2)
   const cells: { x: number; y: number }[] = [];
+
   for (let row = 0; row < 5; row++) {
     for (let col = 0; col < 3; col++) {
       const bitIndex = row * 3 + col;
       const isFilled = ((hash >>> bitIndex) & 1) === 1;
+
       if (isFilled) {
         cells.push({ x: col, y: row });
+
         if (col < 2) {
           cells.push({ x: 4 - col, y: row });
         }
@@ -87,7 +92,6 @@ export function IdenticonAvatar({
         width={size}
         height={size}
         xmlns="http://www.w3.org/2000/svg"
-        shapeRendering="crispEdges"
       >
         <rect width="7" height="7" fill="#101722" />
         {cells.map((cell, idx) => (

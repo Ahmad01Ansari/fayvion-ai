@@ -14,9 +14,11 @@ export const metadata = {
 
 export default async function AdminTeamPage() {
   const session = await getServerSession(authOptions);
+
   if (!session) {
     redirect("/admin/login");
   }
+
   if (session.user.role !== "admin") {
     redirect("/admin");
   }

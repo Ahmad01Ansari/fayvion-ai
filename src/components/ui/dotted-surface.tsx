@@ -12,8 +12,10 @@ function DottedSurfaceFallback2D() {
 
   useEffect(() => {
     const canvas = canvasRef.current;
+
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
+
     if (!ctx) return;
 
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -52,6 +54,7 @@ function DottedSurfaceFallback2D() {
         for (let iy = 0; iy < AMOUNTY; iy++) {
           const x3d = ix * SEPARATION - (AMOUNTX * SEPARATION) / 2;
           const z3d = iy * SEPARATION - (AMOUNTY * SEPARATION) / 2 + 1200;
+
           const y3d =
             Math.sin((ix + count) * 0.3) * 45 +
             Math.sin((iy + count) * 0.45) * 45 +
@@ -78,6 +81,7 @@ function DottedSurfaceFallback2D() {
       if (!document.hidden && !prefersReducedMotion) {
         count += 0.06;
       }
+
       if (!prefersReducedMotion) {
         rafId = requestAnimationFrame(draw);
       }
@@ -96,6 +100,7 @@ function DottedSurfaceFallback2D() {
 
 function DottedSurfaceWebGL() {
   const containerRef = useRef<HTMLDivElement>(null);
+
   const sceneRef = useRef<{
     scene: THREE.Scene;
     camera: THREE.PerspectiveCamera;
@@ -107,6 +112,7 @@ function DottedSurfaceWebGL() {
 
   useEffect(() => {
     const container = containerRef.current;
+
     if (!container) return;
 
     const SEPARATION = 150;
@@ -122,9 +128,11 @@ function DottedSurfaceWebGL() {
       1,
       10000
     );
+
     camera.position.set(0, 355, 1220);
 
     let renderer: THREE.WebGLRenderer;
+
     try {
       renderer = new THREE.WebGLRenderer({
         alpha: true,
@@ -176,6 +184,7 @@ function DottedSurfaceWebGL() {
       const posArr = positionAttribute.array as Float32Array;
 
       let i = 0;
+
       for (let ix = 0; ix < AMOUNTX; ix++) {
         for (let iy = 0; iy < AMOUNTY; iy++) {
           const index = i * 3;
@@ -210,11 +219,13 @@ function DottedSurfaceWebGL() {
 
     return () => {
       window.removeEventListener("resize", handleResize);
+
       if (sceneRef.current) {
         cancelAnimationFrame(sceneRef.current.animationId);
         sceneRef.current.scene.traverse((object) => {
           if (object instanceof THREE.Points) {
             object.geometry.dispose();
+
             if (Array.isArray(object.material)) {
               object.material.forEach((m) => m.dispose());
             } else {
@@ -223,6 +234,7 @@ function DottedSurfaceWebGL() {
           }
         });
         sceneRef.current.renderer.dispose();
+
         if (container && sceneRef.current.renderer.domElement.parentNode === container) {
           container.removeChild(sceneRef.current.renderer.domElement);
         }

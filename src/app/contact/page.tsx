@@ -1,8 +1,7 @@
-import { Container } from "@/components/ui/Container";
 import { Badge } from "@/components/ui/Badge";
 import { ContactForm } from "@/components/ui/ContactForm";
 import { SITE_CONFIG } from "@/constants/site";
-import { Mail, Phone, MapPin, Globe, ShieldCheck, Zap } from "lucide-react";
+import { Mail, Phone, Globe, ShieldCheck, Zap } from "lucide-react";
 import type { Metadata } from "next";
 import { ConsultationBenefits } from "@/components/sections/ConsultationBenefits";
 

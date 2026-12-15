@@ -8,14 +8,9 @@ import {
   Clock, 
   Zap, 
   Target, 
-  ShieldAlert, 
-  Code2, 
-  Cpu, 
-  Cloud,
-  ChevronRight,
-  Brain
+  ShieldAlert
 } from "lucide-react";
-import { OPEN_POSITIONS, CULTURE_POINTS, BENEFITS } from "@/constants/careers";
+import { OPEN_POSITIONS, CULTURE_POINTS } from "@/constants/careers";
 import Link from "next/link";
 
 export function CareersHero() {
@@ -73,6 +68,7 @@ export function FactoryCulture() {
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12">
           {CULTURE_POINTS.map((point) => {
             const Icon = (iconMap as any)[point.icon] || Zap;
+
             return (
               <div key={point.title} className="group border-l border-border-dim/30 pl-8 hover:border-accent-orange transition-colors">
                 <div className="text-accent-orange mb-6 bg-obsidian w-10 h-10 rounded-sm flex items-center justify-center group-hover:scale-110 transition-transform origin-left">

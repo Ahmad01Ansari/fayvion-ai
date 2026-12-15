@@ -1,6 +1,5 @@
 interface JsonLdProps {
-  // We use Record broadly here so we can pass various Schema.org definitions 
-  data: Record<string, unknown>; 
+  data: object;
 }
 
 export function JsonLd({ data }: JsonLdProps) {

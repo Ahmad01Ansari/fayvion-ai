@@ -42,6 +42,7 @@ async function dbConnect() {
     cached.promise = mongoose.connect(MONGODB_URI!, opts).then((mongoose) => {
       const dbName = mongoose.connection?.db?.databaseName || "unknown";
       console.log(`✅ MONGODB_SESSION: Alignment established with [${dbName}]`);
+
       return mongoose;
     });
   }

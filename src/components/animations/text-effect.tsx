@@ -172,9 +172,11 @@ export function TextEffect({
   }
 
   const MotionTag = motion[as as keyof typeof motion] as typeof motion.div;
+
   const selectedVariants = preset
     ? presetVariants[preset]
     : { container: defaultContainerVariants, item: defaultItemVariants };
+
   const containerVariants = variants?.container || selectedVariants.container;
   const itemVariants = variants?.item || selectedVariants.item;
   const ariaLabel = per === 'line' ? undefined : children;

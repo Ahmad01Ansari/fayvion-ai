@@ -19,12 +19,15 @@ const createEmployeeSchema = z.object({
 
 async function verifyAdminSession() {
   const session = await getServerSession(authOptions);
+
   if (!session || !session.user) {
     throw new Error("Unauthorized");
   }
+
   if (session.user.role !== "admin") {
     throw new Error("Forbidden: Admin access required");
   }
+
   return session;
 }
 
@@ -33,6 +36,7 @@ export async function getTeamMembers() {
     await verifyAdminSession();
     await dbConnect();
     const users = await User.find({}, { passwordHash: 0 }).sort({ createdAt: -1 });
+
     return { success: true, data: JSON.parse(JSON.stringify(users)) };
   } catch (error: any) {
     return { success: false, error: error.message, data: [] };
@@ -50,6 +54,7 @@ export async function createEmployeeAccount(payload: {
     const email = parsed.email.trim().toLowerCase();
 
     const adminEmail = process.env.ADMIN_EMAIL?.trim().toLowerCase();
+
     if (adminEmail && email === adminEmail) {
       return {
         success: false,
@@ -59,6 +64,7 @@ export async function createEmployeeAccount(payload: {
 
     await dbConnect();
     const existing = await User.findOne({ email });
+
     if (existing) {
       return {
         success: false,
@@ -67,6 +73,7 @@ export async function createEmployeeAccount(payload: {
     }
 
     const passwordHash = hashPassword(parsed.tempPassword);
+
     const created = await User.create({
       name: parsed.name.trim(),
       email,
@@ -97,6 +104,7 @@ export async function createEmployeeAccount(payload: {
     });
 
     revalidatePath("/admin/team");
+
     return {
       success: true,
       emailSent: mailRes.success,
@@ -106,6 +114,7 @@ export async function createEmployeeAccount(payload: {
     if (error instanceof z.ZodError) {
       return { success: false, error: error.issues[0].message };
     }
+
     return { success: false, error: error.message || "Failed to create account" };
   }
 }
@@ -122,6 +131,7 @@ export async function toggleEmployeeActive(id: string, isActive: boolean) {
       targetId: id,
     });
     revalidatePath("/admin/team");
+
     return { success: true };
   } catch (error: any) {
     return { success: false, error: error.message || "Failed to update account" };
@@ -140,6 +150,7 @@ export async function deleteEmployeeAccount(id: string) {
       targetId: id,
     });
     revalidatePath("/admin/team");
+
     return { success: true };
   } catch (error: any) {
     return { success: false, error: error.message || "Failed to delete account" };
@@ -149,6 +160,7 @@ export async function deleteEmployeeAccount(id: string) {
 export async function changeOwnPassword(payload: { newPassword: string }) {
   try {
     const session = await getServerSession(authOptions);
+
     if (!session || !session.user || !session.user.email) {
       return { success: false, error: "Unauthorized" };
     }
@@ -161,6 +173,7 @@ export async function changeOwnPassword(payload: { newPassword: string }) {
     }
 
     const newPassword = payload.newPassword?.trim();
+
     if (!newPassword || newPassword.length < 8) {
       return {
         success: false,
@@ -170,6 +183,7 @@ export async function changeOwnPassword(payload: { newPassword: string }) {
 
     await dbConnect();
     const passwordHash = hashPassword(newPassword);
+
     const updated = await User.findByIdAndUpdate(
       session.user.id,
       { passwordHash, mustChangePassword: false },
@@ -182,6 +196,7 @@ export async function changeOwnPassword(payload: { newPassword: string }) {
 
     revalidatePath("/admin");
     revalidatePath("/admin/team");
+
     return { success: true };
   } catch (error: any) {
     return { success: false, error: error.message || "Failed to update password" };

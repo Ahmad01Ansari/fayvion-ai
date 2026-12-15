@@ -23,8 +23,8 @@ export default async function Home() {
     slug: String(b.slug || ""),
     coverImage: String(b.coverImage || ""),
     category: String(b.category || "Engineering"),
-    readTime: typeof b.readTime === "number" ? b.readTime : 6,
-    views: typeof b.views === "number" ? b.views : 0,
+    readTime: Number.isFinite(b.readTime) ? b.readTime : 6,
+    views: Number.isFinite(b.views) ? b.views : 0,
     isFeatured: Boolean(b.isFeatured),
     publishedAt: b.publishedAt ? String(b.publishedAt) : undefined,
     createdAt: b.createdAt ? String(b.createdAt) : undefined,
@@ -48,9 +48,22 @@ export default async function Home() {
     ]
   };
 
+  const websiteSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": SITE_CONFIG.name,
+    "url": SITE_CONFIG.url,
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": `${SITE_CONFIG.url}/blog?q={search_term_string}`,
+      "query-input": "required name=search_term_string",
+    },
+  };
+
   return (
     <>
       <JsonLd data={organizationSchema} />
+      <JsonLd data={websiteSchema} />
       <HeroSection />
       <ServiceGrid />
       <IndustryBento />

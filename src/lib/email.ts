@@ -4,6 +4,7 @@ import { Resend } from "resend";
 export function getGmailConfig() {
   const user = process.env.GMAIL_USER || process.env.SMTP_USER || process.env.ADMIN_EMAIL || "";
   const pass = process.env.GMAIL_APP_PASSWORD || process.env.SMTP_PASS || "";
+
   return {
     user,
     pass,
@@ -15,6 +16,7 @@ export function getResendConfig() {
   const apiKey = process.env.RESEND_API_KEY || "";
   const from = process.env.RESEND_FROM_EMAIL || "FAYVION AI <hello@fayvionai.com>";
   const replyTo = process.env.RESEND_REPLY_TO || "hello@fayvionai.com";
+
   return {
     apiKey,
     from,
@@ -65,13 +67,17 @@ async function deliverEmail(params: DeliverEmailParams): Promise<{
   if (resendCfg.configured) {
     try {
       const resend = new Resend(resendCfg.apiKey);
+
       const fromAddress = params.fromName
         ? `${params.fromName} <${resendCfg.replyTo}>`
         : resendCfg.from;
 
       const headers: Record<string, string> = {};
+
       if (params.messageId) headers["Message-ID"] = params.messageId;
+
       if (params.inReplyTo) headers["In-Reply-To"] = params.inReplyTo;
+
       if (params.references?.length) headers["References"] = params.references.join(" ");
 
       const res = await resend.emails.send({
@@ -171,6 +177,7 @@ function buildReplyHtml(params: {
   shortId: string;
 }) {
   const safeBody = escapeHtml(params.bodyText).replace(/\n/g, "<br />");
+
   return `
     <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0B111E; color: #F1F4F8; padding: 32px 20px;">
       <div style="max-width: 600px; margin: 0 auto; background: #101722; border: 1px solid #1E293B; border-radius: 12px; overflow: hidden;">
@@ -201,6 +208,7 @@ export async function sendThreadedReplyEmail(params: {
   attachments?: EmailAttachmentInput[];
 }) {
   const generatedMessageId = `<inquiry-${params.shortId}-${Date.now()}@fayvionai.com>`;
+
   const html = buildReplyHtml({
     clientName: params.clientName,
     bodyText: params.text,
@@ -230,6 +238,7 @@ export function stripQuotedReply(rawText: string): string {
 
   for (const line of lines) {
     const trimmed = line.trim();
+
     if (
       /^On .+ wrote:$/i.test(trimmed) ||
       /^-{2,}\s*Original Message\s*-{2,}$/i.test(trimmed) ||
@@ -238,6 +247,7 @@ export function stripQuotedReply(rawText: string): string {
     ) {
       break;
     }
+
     if (trimmed.startsWith(">")) continue;
     cleaned.push(line);
   }
@@ -253,6 +263,7 @@ export async function sendEmployeeInviteEmail(params: {
   invitedBy: string;
 }): Promise<{ success: boolean; error?: string }> {
   const subject = "Welcome to FAYVION AI Admin Portal — Your Login Credentials";
+
   const text = [
     `Hi ${params.employeeName},`,
     "",
@@ -311,6 +322,7 @@ export async function sendLeadAssignedEmail(params: {
   assignedBy: string;
 }): Promise<{ success: boolean; error?: string }> {
   const subject = `New Lead Assigned: ${params.leadName} (${params.leadService})`;
+
   const text = [
     `Hi ${params.employeeName},`,
     "",
@@ -370,6 +382,7 @@ export async function sendNewLeadNotificationEmail(params: {
 }): Promise<{ success: boolean; error?: string }> {
   const adminEmail = process.env.ADMIN_EMAIL || "rjaahmad60@gmail.com";
   const subject = `[New Lead] ${params.name} — ${params.service}`;
+
   const text = [
     `New inquiry received from ${params.name} (${params.email})`,
     `Service: ${params.service}`,

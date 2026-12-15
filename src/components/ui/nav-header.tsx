@@ -48,6 +48,7 @@ const Tab = ({
       ref={ref}
       onMouseEnter={() => {
         if (link.children?.length) setOpen(true);
+
         if (!ref.current) return;
         const { width } = ref.current.getBoundingClientRect();
         setPosition({

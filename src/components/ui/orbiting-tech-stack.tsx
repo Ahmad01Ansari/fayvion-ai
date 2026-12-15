@@ -2,7 +2,6 @@
 
 import React, { useEffect, useState, memo } from 'react';
 import { FayvionMark } from './FayvionMark';
-import Image from 'next/image';
 
 type GlowColor = 'cyan' | 'purple' | 'orange';
 
@@ -99,6 +98,7 @@ const OrbitingSkill = memo(({ config, angle }: OrbitingSkillProps) => {
     </div>
   );
 });
+
 OrbitingSkill.displayName = 'OrbitingSkill';
 
 const GlowingOrbitPath = memo(({ radius, glowColor = 'cyan', animationDelay = 0 }: GlowingOrbitPathProps) => {
@@ -134,6 +134,7 @@ const GlowingOrbitPath = memo(({ radius, glowColor = 'cyan', animationDelay = 0 
     </div>
   );
 });
+
 GlowingOrbitPath.displayName = 'GlowingOrbitPath';
 
 export function OrbitingTechStack({ logos }: { logos: { name: string, logo: string }[] }) {
@@ -155,12 +156,14 @@ export function OrbitingTechStack({ logos }: { logos: { name: string, logo: stri
     };
 
     animationFrameId = requestAnimationFrame(animate);
+
     return () => cancelAnimationFrame(animationFrameId);
   }, [isPaused]);
 
   // Dynamically distribute logos into orbits
   const generateConfigs = () => {
     const configs: SkillConfig[] = [];
+
     if (!logos || logos.length === 0) return configs;
 
     // Distribute into 3 rings based on amount
@@ -251,6 +254,7 @@ export function OrbitingTechStack({ logos }: { logos: { name: string, logo: stri
       {/* Render orbiting skill icons */}
       {skillsConfig.map((config) => {
         const angle = time * config.speed + (config.phaseShift || 0);
+
         return (
           <OrbitingSkill
             key={config.id}

@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { Container } from "../ui/Container";
 import { Button } from "../ui/Button";
 import { Menu, X } from "lucide-react";
 import { SITE_CONFIG } from "@/constants/site";
@@ -31,6 +30,7 @@ export function Navbar() {
     } else {
       document.body.style.overflow = "unset";
     }
+
     return () => { document.body.style.overflow = "unset"; };
   }, [isOpen]);
 

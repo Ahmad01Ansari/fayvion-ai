@@ -20,19 +20,25 @@ function ChangePasswordInner({ email }: { email: string }) {
 
     if (newPassword.length < 8) {
       setError("Password must be at least 8 characters.");
+
       return;
     }
+
     if (newPassword !== confirmPassword) {
       setError("Passwords do not match.");
+
       return;
     }
 
     setIsSubmitting(true);
+
     try {
       const res = await changeOwnPassword({ newPassword });
+
       if (!res.success) {
         setError(res.error || "Failed to update password.");
         setIsSubmitting(false);
+
         return;
       }
 

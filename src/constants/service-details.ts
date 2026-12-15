@@ -1,6 +1,6 @@
 import { ServiceDetail } from "@/types";
 
-export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
+export const SERVICE_DETAILS = {
   "ai-intelligent-systems": {
     title: "AI & Intelligent Systems",
     slug: "ai-intelligent-systems",
@@ -102,7 +102,7 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
       { name: "Docker", logo: "https://cdn.simpleicons.org/docker/2496ED" },
     ],
     caseStudy: {
-      projectSlug: "nexus-logistics-erp",
+      projectSlug: "jobpilot-career-automation",
       overview:
         "Built an automated dispatch & route-optimization engine that unified fleet tracking and eliminated manual spreadsheet coordination.",
     },
@@ -213,7 +213,7 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
       { name: "Redis", logo: "https://cdn.simpleicons.org/redis/FF4438" },
     ],
     caseStudy: {
-      projectSlug: "medsync-patient-portal",
+      projectSlug: "estateiq-proptech-agent",
       overview:
         "Automated multi-clinic scheduling and insurance claim workflows to reduce manual administrative overhead.",
     },
@@ -322,7 +322,7 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
       { name: "Vercel", logo: "https://cdn.simpleicons.org/vercel/ffffff" },
     ],
     caseStudy: {
-      projectSlug: "aether-saas-ecommerce",
+      projectSlug: "commercecore-ecommerce-suite",
       overview: "Engineered a high-speed storefront and backend platform built for smooth checkout and scale.",
     },
     finalCTA: {
@@ -430,7 +430,7 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
       { name: "Supabase", logo: "https://cdn.simpleicons.org/supabase/3ECF8E" },
     ],
     caseStudy: {
-      projectSlug: "stride-fitness-app",
+      projectSlug: "musica-offline-audio",
       overview: "Built a responsive mobile experience with real-time tracking and seamless backend sync.",
     },
     finalCTA: {
@@ -537,7 +537,7 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
       { name: "Docker", logo: "https://cdn.simpleicons.org/docker/2496ED" },
     ],
     caseStudy: {
-      projectSlug: "st-marys-academy-erp",
+      projectSlug: "restroflow-hospitality-pos",
       overview: "Migrated 20 years of legacy school records into a unified web-based ERP and parent portal.",
     },
     finalCTA: {
@@ -645,7 +645,7 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
       { name: "Grafana", logo: "https://cdn.simpleicons.org/grafana/F46800" },
     ],
     caseStudy: {
-      projectSlug: "nyc-public-portal-upgrade",
+      projectSlug: "enterprise-rpa-automation",
       overview: "Modernized critical public infrastructure into resilient, high-availability cloud microservices.",
     },
     finalCTA: {
@@ -654,4 +654,4 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
       buttonLabel: "Book an Architecture Review",
     },
   },
-};
+} satisfies Record<string, ServiceDetail>;

@@ -3,7 +3,6 @@ import { requireActiveSession } from "@/lib/session-guard";
 import { revalidatePath } from "next/cache";
 import { mkdir, writeFile } from "fs/promises";
 import path from "path";
-import { authOptions } from "@/lib/auth";
 import dbConnect from "@/lib/mongodb";
 import Contact from "@/models/Contact";
 
@@ -16,6 +15,7 @@ export async function POST(
 ) {
   try {
     let session;
+
     try {
       session = await requireActiveSession();
     } catch {
@@ -25,6 +25,7 @@ export async function POST(
     const { id } = await context.params;
     const formData = await req.formData();
     const text = String(formData.get("text") || "").trim();
+
     const files = formData
       .getAll("files")
       .filter((item): item is File => item instanceof File && item.size > 0);
@@ -37,6 +38,7 @@ export async function POST(
     }
 
     let totalSize = 0;
+
     for (const file of files) {
       if (file.size > MAX_FILE_SIZE) {
         return NextResponse.json(
@@ -44,8 +46,10 @@ export async function POST(
           { status: 400 }
         );
       }
+
       totalSize += file.size;
     }
+
     if (totalSize > MAX_TOTAL_SIZE) {
       return NextResponse.json(
         { success: false, error: "Total attachment size cannot exceed 20 MB." },
@@ -55,14 +59,17 @@ export async function POST(
 
     await dbConnect();
     const contact = await Contact.findById(id);
+
     if (!contact) {
       return NextResponse.json({ success: false, error: "Inquiry not found." }, { status: 404 });
     }
+
     const assignedList = Array.isArray(contact.assignedTo)
       ? contact.assignedTo
       : contact.assignedTo
       ? [contact.assignedTo]
       : [];
+
     const hasAccess =
       session.user.role === "admin" ||
       assignedList.some(
@@ -70,6 +77,7 @@ export async function POST(
           a.userId === session.user.id ||
           (session.user.email && a.email?.toLowerCase() === session.user.email.toLowerCase())
       );
+
     if (!hasAccess) {
       return NextResponse.json(
         { success: false, error: "Forbidden: Lead not assigned to you." },
@@ -78,6 +86,7 @@ export async function POST(
     }
 
     const uploadDir = path.join(process.cwd(), ".private_uploads", "inquiries", id, "notes");
+
     if (files.length > 0) {
       await mkdir(uploadDir, { recursive: true });
     }
@@ -116,6 +125,7 @@ export async function POST(
     });
 
     revalidatePath(`/admin/contact/${id}`);
+
     return NextResponse.json({ success: true });
   } catch (error: any) {
     return NextResponse.json(

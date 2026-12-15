@@ -48,25 +48,30 @@ export function AdminContactListClient({
 
   const getAssignedList = (item: any): Array<{ userId: string; name: string; email: string }> => {
     if (!item?.assignedTo) return [];
+
     return Array.isArray(item.assignedTo) ? item.assignedTo : [item.assignedTo];
   };
 
   const filtered = submissions.filter((item) => {
     const matchesStatus = statusFilter === "all" || item.status === statusFilter;
     const assignedList = getAssignedList(item);
+
     const matchesAssignee =
       !isAdmin ||
       assigneeFilter === "all" ||
       (assigneeFilter === "unassigned"
         ? assignedList.length === 0
         : assignedList.some((a) => a.userId === assigneeFilter));
+
     const q = searchTerm.toLowerCase();
+
     const matchesSearch =
       !q ||
       item.name?.toLowerCase().includes(q) ||
       item.email?.toLowerCase().includes(q) ||
       item.company?.toLowerCase().includes(q) ||
       item.service?.toLowerCase().includes(q);
+
     return matchesStatus && matchesAssignee && matchesSearch;
   });
 
@@ -78,13 +83,16 @@ export function AdminContactListClient({
     if (!employeeId) return;
     const target = submissions.find((s) => s._id === contactId);
     const currentIds = getAssignedList(target).map((a) => a.userId).filter(Boolean);
+
     const nextIds = currentIds.includes(employeeId)
       ? currentIds.filter((id) => id !== employeeId)
       : [...currentIds, employeeId];
 
     setAssigningId(contactId);
+
     try {
       const res = await assignLead(contactId, nextIds);
+
       if (res.success) {
         setSubmissions((prev) =>
           prev.map((item) =>
@@ -104,9 +112,12 @@ export function AdminContactListClient({
     if (!confirm(`Delete inquiry from "${name}"? This action cannot be undone.`)) {
       return;
     }
+
     setDeletingId(id);
+
     try {
       const res = await deleteSubmission(id);
+
       if (res.success) {
         setSubmissions((prev) => prev.filter((item) => item._id !== id));
         router.refresh();
@@ -231,6 +242,7 @@ export function AdminContactListClient({
               ) : (
                 paginated.map((item: any) => {
                   const stageMeta = getStageMeta(item.status);
+
                   return (
                     <tr key={item._id} className="hover:bg-white/[0.02] transition-colors">
                       <td className="px-6 py-4">

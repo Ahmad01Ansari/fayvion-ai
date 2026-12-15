@@ -1,5 +1,6 @@
 import mongoose from 'mongoose';
 import * as dotenv from 'dotenv';
+
 dotenv.config();
 
 const URI = process.env.MONGODB_URI;
@@ -7,6 +8,7 @@ const URI = process.env.MONGODB_URI;
 async function verify() {
   if (!URI) {
     console.log("URI_MISSING");
+
     return;
   }
   

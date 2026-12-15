@@ -23,12 +23,14 @@ export const metadata = {
 
 export default async function ContactDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const session = await getServerSession(authOptions);
+
   if (!session) {
     redirect("/admin/login");
   }
 
   const isAdmin = session.user.role === "admin";
   const { id } = await params;
+
   const [{ data: submission }, teamResult] = await Promise.all([
     getSubmissionById(id),
     isAdmin ? getTeamMembers() : Promise.resolve({ data: [] }),
@@ -41,6 +43,7 @@ export default async function ContactDetailPage({ params }: { params: Promise<{ 
   const employees = teamResult?.data || [];
   const gmail = getGmailConfig();
   const resend = getResendConfig();
+
   const assignedList: Array<{ userId: string; name: string; email: string }> = Array.isArray(
     submission.assignedTo
   )
@@ -48,7 +51,8 @@ export default async function ContactDetailPage({ params }: { params: Promise<{ 
     : submission.assignedTo?.userId
     ? [submission.assignedTo]
     : [];
-  const assignedUserIds = assignedList.map((a) => a.userId).filter(Boolean);
+
+  const assignedUserIds = assignedList.flatMap((a) => (a.userId ? [a.userId] : []));
 
   return (
     <div className="p-6 sm:p-8 lg:p-10 max-w-6xl mx-auto">

@@ -13,14 +13,17 @@ import { SITE_CONFIG } from "@/constants/site";
 
 function normalizeAssignedList(assignedTo: any): Array<{ userId?: string; email?: string; name?: string }> {
   if (!assignedTo) return [];
+
   return Array.isArray(assignedTo) ? assignedTo : [assignedTo];
 }
 
 function canAccessContact(session: any, contact: any): boolean {
   if (!session?.user) return false;
+
   if (session.user.role === "admin") return true;
   const list = normalizeAssignedList(contact?.assignedTo);
   const userEmail = session.user.email?.trim().toLowerCase();
+
   return list.some(
     (a) =>
       (a.userId && a.userId === session.user.id) ||
@@ -77,11 +80,13 @@ export async function createSubmission(data: any) {
     });
 
     revalidatePath("/admin/contact");
+
     return { success: true, id: submission._id.toString() };
   } catch (error: any) {
     if (error instanceof z.ZodError) {
       return { success: false, error: error.issues[0].message };
     }
+
     return { success: false, error: error.message || "Failed to log transmission" };
   }
 }
@@ -127,7 +132,9 @@ export async function getSubmissionById(id: string) {
     await dbConnect();
     
     const submission = await Contact.findById(id);
+
     if (!submission) return { success: false, error: "Submission not found" };
+
     if (!canAccessContact(session, submission)) {
       return { success: false, error: "Forbidden: Lead not assigned to you" };
     }
@@ -147,7 +154,9 @@ export async function updateSubmissionStatus(id: string, status: string) {
     await dbConnect();
 
     const existing = await Contact.findById(id);
+
     if (!existing) return { success: false, error: "Inquiry identity not found" };
+
     if (!canAccessContact(session, existing)) {
       return { success: false, error: "Forbidden: Lead not assigned to you" };
     }
@@ -180,7 +189,9 @@ export async function addInternalNote(id: string, text: string) {
     await dbConnect();
 
     const existing = await Contact.findById(id);
+
     if (!existing) return { success: false, error: "Target inquiry lost" };
+
     if (!canAccessContact(session, existing)) {
       return { success: false, error: "Forbidden: Lead not assigned to you" };
     }
@@ -198,6 +209,7 @@ export async function addInternalNote(id: string, text: string) {
     );
     
     revalidatePath(`/admin/contact/${id}`);
+
     return { success: true };
   } catch (error: any) {
     return { success: false, error: error.message };
@@ -210,9 +222,11 @@ export async function addInternalNote(id: string, text: string) {
 export async function deleteSubmission(id: string) {
   try {
     const session = await verifySession();
+
     if (session.user.role !== "admin") {
       return { success: false, error: "Forbidden: Only admins can delete leads." };
     }
+
     await dbConnect();
     
     await Contact.findByIdAndDelete(id);
@@ -225,6 +239,7 @@ export async function deleteSubmission(id: string) {
     
     revalidatePath("/admin/contact");
     revalidatePath("/admin");
+
     return { success: true };
   } catch (error: any) {
     return { success: false, error: error.message };
@@ -240,12 +255,14 @@ export async function assignLead(
 ) {
   try {
     const session = await verifySession();
+
     if (session.user.role !== "admin") {
       return { success: false, error: "Forbidden: Only admins can assign leads." };
     }
 
     await dbConnect();
     const contact = await Contact.findById(contactId);
+
     if (!contact) {
       return { success: false, error: "Lead not found." };
     }
@@ -255,6 +272,7 @@ export async function assignLead(
       : employeeInput
       ? [employeeInput]
       : [];
+
     const uniqueIds = Array.from(new Set(rawIds.filter(Boolean)));
 
     if (uniqueIds.length === 0) {
@@ -266,6 +284,7 @@ export async function assignLead(
       revalidatePath("/admin/contact");
       revalidatePath(`/admin/contact/${contactId}`);
       revalidatePath("/admin");
+
       return { success: true, assignedTo: [] };
     }
 
@@ -279,6 +298,7 @@ export async function assignLead(
 
     const assignedTo = employees.map((emp) => {
       const existing = previousList.find((a) => a.userId === emp._id.toString());
+
       return {
         userId: emp._id.toString(),
         name: emp.name,
@@ -320,6 +340,7 @@ export async function assignLead(
     revalidatePath("/admin/contact");
     revalidatePath(`/admin/contact/${contactId}`);
     revalidatePath("/admin");
+
     return { success: true, assignedTo };
   } catch (error: any) {
     return { success: false, error: error.message || "Failed to assign lead" };
@@ -339,19 +360,23 @@ export async function sendInquiryReply(
     await dbConnect();
 
     const text = payload.text?.trim();
+
     if (!text) {
       return { success: false, error: "Reply message cannot be empty." };
     }
 
     const contact = await Contact.findById(id);
+
     if (!contact) {
       return { success: false, error: "Inquiry not found." };
     }
+
     if (!canAccessContact(session, contact)) {
       return { success: false, error: "Forbidden: Lead not assigned to you." };
     }
 
     const shortId = contact._id.toString().slice(-8).toUpperCase();
+
     const subject =
       payload.subject?.trim() ||
       `Re: ${contact.service.split("-").join(" ")} Inquiry — FAYVION AI [#${shortId}]`;
@@ -359,6 +384,7 @@ export async function sendInquiryReply(
     const previousMessageIds = (contact.messages || [])
       .map((m: any) => m.messageId)
       .filter(Boolean) as string[];
+
     const lastMessageId = previousMessageIds[previousMessageIds.length - 1];
 
     const senderName = session.user?.name || "FAYVION AI Team";
@@ -417,9 +443,11 @@ export async function sendInquiryReply(
  */
 export async function syncGmailReplies(targetContactId?: string) {
   let client: ImapFlow | null = null;
+
   try {
     const session = await verifySession();
     const gmail = getGmailConfig();
+
     if (!gmail.configured) {
       return {
         success: false,
@@ -452,10 +480,12 @@ export async function syncGmailReplies(targetContactId?: string) {
 
       for (const uid of recentUids) {
         const msg = await client.fetchOne(String(uid), { source: true });
+
         if (!msg || !("source" in msg) || !msg.source) continue;
 
         const parsed = await simpleParser(msg.source);
         const fromAddress = parsed.from?.value?.[0]?.address?.toLowerCase();
+
         if (!fromAddress || fromAddress === gmail.user.toLowerCase()) continue;
 
         const messageId = parsed.messageId || `imap-${uid}-${parsed.date?.getTime() || Date.now()}`;
@@ -469,8 +499,10 @@ export async function syncGmailReplies(targetContactId?: string) {
 
         // 1. Match [#SHORTID] in subject
         const tagMatch = subject.match(/\[#([A-F0-9]{6,12})\]/i);
+
         if (tagMatch && targetContactId) {
           const candidate = await Contact.findById(targetContactId);
+
           if (candidate && candidate._id.toString().slice(-8).toUpperCase() === tagMatch[1].toUpperCase()) {
             contact = candidate;
           }
@@ -478,6 +510,7 @@ export async function syncGmailReplies(targetContactId?: string) {
 
         // 2. Match In-Reply-To / References against stored messages
         const lookupIds = [inReplyTo, ...refList].filter(Boolean) as string[];
+
         if (!contact && lookupIds.length > 0) {
           contact = await Contact.findOne({
             "messages.messageId": { $in: lookupIds },
@@ -488,6 +521,7 @@ export async function syncGmailReplies(targetContactId?: string) {
         if (!contact) {
           if (targetContactId) {
             const candidate = await Contact.findById(targetContactId);
+
             if (candidate && candidate.email.toLowerCase() === fromAddress) {
               contact = candidate;
             }
@@ -497,16 +531,20 @@ export async function syncGmailReplies(targetContactId?: string) {
         }
 
         if (!contact) continue;
+
         if (targetContactId && contact._id.toString() !== targetContactId) continue;
+
         if (!canAccessContact(session, contact)) continue;
 
         // Deduplicate by messageId
         const alreadyImported = (contact.messages || []).some(
           (m: any) => m.messageId === messageId
         );
+
         if (alreadyImported) continue;
 
         const cleanedText = stripQuotedReply(parsed.text || "");
+
         if (!cleanedText) continue;
 
         await Contact.findByIdAndUpdate(contact._id, {
@@ -536,6 +574,7 @@ export async function syncGmailReplies(targetContactId?: string) {
     if (targetContactId) {
       revalidatePath(`/admin/contact/${targetContactId}`);
     }
+
     revalidatePath("/admin/contact");
 
     return { success: true, importedCount };
@@ -564,14 +603,17 @@ export async function recordClientReply(
     await dbConnect();
 
     const text = payload.text?.trim();
+
     if (!text) {
       return { success: false, error: "Message cannot be empty." };
     }
 
     const contact = await Contact.findById(id);
+
     if (!contact) {
       return { success: false, error: "Inquiry not found." };
     }
+
     if (!canAccessContact(session, contact)) {
       return { success: false, error: "Forbidden: Lead not assigned to you." };
     }
@@ -591,6 +633,7 @@ export async function recordClientReply(
     });
 
     revalidatePath(`/admin/contact/${id}`);
+
     return { success: true };
   } catch (error: any) {
     return { success: false, error: error.message || "Failed to record client reply" };

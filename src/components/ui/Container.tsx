@@ -4,7 +4,7 @@ interface ContainerProps {
   children: React.ReactNode;
   size?: "default" | "narrow" | "wide";
   className?: string;
-  as?: React.ElementType;
+  as?: React.ElementType<{ className?: string; children?: React.ReactNode }>;
 }
 
 export function Container({
@@ -13,7 +13,8 @@ export function Container({
   className,
   as,
 }: ContainerProps) {
-  const Component = (as || "div") as any;
+  const Component = as ?? "div";
+
   const maxWidths = {
     default: "max-w-[1200px]",
     narrow: "max-w-[800px]",

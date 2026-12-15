@@ -6,8 +6,10 @@ export default withAuth(
     const token = req.nextauth.token;
     const pathname = req.nextUrl.pathname;
     const adminEmail = process.env.ADMIN_EMAIL?.trim().toLowerCase();
+
     const isEnvAdmin =
       Boolean(adminEmail) && token?.email?.toString().trim().toLowerCase() === adminEmail;
+
     const isAdmin = token?.role === "admin" || isEnvAdmin;
 
     // 1. Force first-login password change before accessing any other admin route

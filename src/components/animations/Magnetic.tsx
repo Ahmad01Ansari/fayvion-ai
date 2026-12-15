@@ -1,6 +1,6 @@
 "use client";
 
-import { useMotionValue, motion, useSpring, useTransform } from "framer-motion";
+import { useMotionValue, motion, useSpring } from "framer-motion";
 import React, { useRef } from "react";
 
 export function Magnetic({ children, intensity = 0.5 }: { children: React.ReactElement, intensity?: number }) {
@@ -15,6 +15,7 @@ export function Magnetic({ children, intensity = 0.5 }: { children: React.ReactE
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement, MouseEvent>) => {
     const { clientX, clientY } = e;
+
     if (!ref.current) return;
     
     // Calculate the bounding box of the element

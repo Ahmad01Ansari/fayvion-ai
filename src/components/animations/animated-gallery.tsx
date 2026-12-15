@@ -43,11 +43,13 @@ const ContainerScrollContext = React.createContext<
 
 function useContainerScrollContext() {
   const context = React.useContext(ContainerScrollContext)
+
   if (!context) {
     throw new Error(
       "useContainerScrollContext must be used within a ContainerScroll Component"
     )
   }
+
   return context
 }
 
@@ -58,10 +60,12 @@ export const ContainerScroll = ({
   ...props
 }: React.HtmlHTMLAttributes<HTMLDivElement>) => {
   const scrollRef = React.useRef<HTMLDivElement>(null)
+
   const { scrollYProgress } = useScroll({
     target: scrollRef,
     offset: ["start end", "end start"],
   })
+
   return (
     <ContainerScrollContext.Provider value={{ scrollYProgress }}>
       <div
@@ -77,6 +81,7 @@ export const ContainerScroll = ({
     </ContainerScrollContext.Provider>
   )
 }
+
 ContainerScroll.displayName = "ContainerScroll"
 
 export const ContainerSticky = ({
@@ -97,6 +102,7 @@ export const ContainerSticky = ({
     />
   )
 }
+
 ContainerSticky.displayName = "ContainerSticky"
 
 export const GalleryContainer = ({
@@ -120,6 +126,7 @@ export const GalleryContainer = ({
     </motion.div>
   )
 }
+
 GalleryContainer.displayName = "GalleryContainer"
 
 export const GalleryCol = ({
@@ -142,6 +149,7 @@ export const GalleryCol = ({
     />
   )
 }
+
 GalleryCol.displayName = "GalleryCol"
 
 export const ContainerStagger = React.forwardRef<
@@ -154,7 +162,7 @@ export const ContainerStagger = React.forwardRef<
       ref={ref}
       initial="hidden"
       whileInView={"visible"}
-      viewport={{ once: true || viewport?.once, ...viewport }}
+      viewport={{ once: viewport?.once ?? true, ...viewport }}
       transition={{
         staggerChildren: transition?.staggerChildren || 0.2,
         ...transition,
@@ -163,6 +171,7 @@ export const ContainerStagger = React.forwardRef<
     />
   )
 })
+
 ContainerStagger.displayName = "ContainerStagger"
 
 export const ContainerAnimated = React.forwardRef<
@@ -179,4 +188,5 @@ export const ContainerAnimated = React.forwardRef<
     />
   )
 })
+
 ContainerAnimated.displayName = "ContainerAnimated"

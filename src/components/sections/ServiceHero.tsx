@@ -1,6 +1,5 @@
 "use client";
 
-import { Container } from "../ui/Container";
 import { Badge } from "../ui/Badge";
 import { Button } from "../ui/Button";
 import { TextReveal } from "../animations/TextReveal";

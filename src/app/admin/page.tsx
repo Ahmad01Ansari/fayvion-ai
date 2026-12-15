@@ -24,6 +24,7 @@ export const metadata = {
 
 export default async function AdminDashboardPage() {
   const session = await getServerSession(authOptions);
+
   if (!session) {
     redirect("/admin/login");
   }
@@ -115,6 +116,7 @@ export default async function AdminDashboardPage() {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         {kpis.map((kpi) => {
           const Icon = kpi.icon;
+
           return (
             <Link
               key={kpi.label}

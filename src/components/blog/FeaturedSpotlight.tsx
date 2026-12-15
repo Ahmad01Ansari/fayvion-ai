@@ -1,9 +1,8 @@
 "use client";
 
-import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Calendar, User, Clock, Play } from "lucide-react";
+import { ArrowRight, User, Clock, Play } from "lucide-react";
 
 export function FeaturedSpotlight({ blog }: { blog: any }) {
   if (!blog) return null;

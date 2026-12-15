@@ -40,6 +40,7 @@ export default function BlogForm({ initialData, isEdit, blogId }: BlogFormProps)
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isUploadingCover, setIsUploadingCover] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
+
   const [stats, setStats] = useState({
     words: 0,
     readTime: initialData?.readTime || 1,
@@ -70,20 +71,24 @@ export default function BlogForm({ initialData, isEdit, blogId }: BlogFormProps)
         .toLowerCase()
         .replace(/[^\w ]+/g, "")
         .replace(/ +/g, "-");
+
       setFormData((prev) => ({ ...prev, slug }));
     }
   }, [formData.title, isEdit]);
 
   const handleCoverUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
+
     if (!file) return;
     setIsUploadingCover(true);
     setError(null);
+
     try {
       const fd = new FormData();
       fd.append("file", file);
       const res = await fetch("/api/upload", { method: "POST", body: fd });
       const data = await res.json();
+
       if (res.ok && data.url) {
         setFormData((prev) => ({ ...prev, coverImage: data.url }));
       } else {
@@ -100,6 +105,7 @@ export default function BlogForm({ initialData, isEdit, blogId }: BlogFormProps)
   const handleSubmit = async (status: "draft" | "published") => {
     setIsSubmitting(true);
     setError(null);
+
     try {
       const dataToSubmit = {
         ...formData,
@@ -129,6 +135,7 @@ export default function BlogForm({ initialData, isEdit, blogId }: BlogFormProps)
   };
 
   const serpTitle = formData.seoTitle || formData.title || "Your Article Title | FAYVION AI";
+
   const serpDesc =
     formData.seoDescription ||
     formData.shortDescription ||

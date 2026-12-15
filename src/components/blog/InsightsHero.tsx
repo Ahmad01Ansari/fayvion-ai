@@ -14,6 +14,7 @@ export function InsightsHero({ topics = DEFAULT_TOPICS }: { topics?: string[] })
 
   const handleSearch = (val: string) => {
     const params = new URLSearchParams(searchParams.toString());
+
     if (val) params.set("q", val);
     else params.delete("q");
     router.push(`/blog?${params.toString()}`);

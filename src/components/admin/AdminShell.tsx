@@ -16,22 +16,26 @@ import {
   ChevronRight,
   BookOpen,
   Users,
+  Briefcase,
 } from "lucide-react";
 
 const BASE_NAV_ITEMS = [
   { label: "Dashboard", href: "/admin", icon: LayoutDashboard, exact: true, adminOnly: false },
   { label: "Blog Articles", href: "/admin/blog", icon: FileText, exact: false, adminOnly: false },
   { label: "New Article", href: "/admin/blog/create", icon: PenSquare, exact: true, adminOnly: false },
+  { label: "Portfolio", href: "/admin/portfolio", icon: Briefcase, exact: false, adminOnly: false },
   { label: "Inquiries", href: "/admin/contact", icon: Mail, exact: false, adminOnly: false },
   { label: "Team", href: "/admin/team", icon: Users, exact: false, adminOnly: true },
 ];
 
 function getBreadcrumbs(pathname: string) {
   const crumbs: { label: string; href: string }[] = [{ label: "Admin", href: "/admin" }];
+
   if (pathname === "/admin") return crumbs;
 
   if (pathname.startsWith("/admin/blog")) {
     crumbs.push({ label: "Blog Articles", href: "/admin/blog" });
+
     if (pathname === "/admin/blog/create") {
       crumbs.push({ label: "New Article", href: "/admin/blog/create" });
     } else if (pathname.startsWith("/admin/blog/edit/")) {
@@ -39,12 +43,22 @@ function getBreadcrumbs(pathname: string) {
     }
   } else if (pathname.startsWith("/admin/contact")) {
     crumbs.push({ label: "Inquiries", href: "/admin/contact" });
+
     if (pathname !== "/admin/contact") {
       crumbs.push({ label: "Inquiry Detail", href: pathname });
+    }
+  } else if (pathname.startsWith("/admin/portfolio")) {
+    crumbs.push({ label: "Portfolio", href: "/admin/portfolio" });
+
+    if (pathname === "/admin/portfolio/create") {
+      crumbs.push({ label: "New Project", href: "/admin/portfolio/create" });
+    } else if (pathname.startsWith("/admin/portfolio/edit/")) {
+      crumbs.push({ label: "Edit Project", href: pathname });
     }
   } else if (pathname.startsWith("/admin/team")) {
     crumbs.push({ label: "Team Management", href: "/admin/team" });
   }
+
   return crumbs;
 }
 
@@ -74,7 +88,9 @@ export function AdminShell({
 
   const isActive = (href: string, exact: boolean) => {
     if (exact) return pathname === href;
+
     if (href === "/admin/blog" && pathname === "/admin/blog/create") return false;
+
     return pathname === href || pathname.startsWith(`${href}/`);
   };
 
@@ -113,6 +129,7 @@ export function AdminShell({
         {navItems.map((item) => {
           const active = isActive(item.href, item.exact);
           const Icon = item.icon;
+
           return (
             <Link
               key={item.href}
@@ -222,6 +239,7 @@ export function AdminShell({
             <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-sm overflow-x-auto">
               {breadcrumbs.map((crumb, idx) => {
                 const isLast = idx === breadcrumbs.length - 1;
+
                 return (
                   <div key={crumb.href} className="flex items-center gap-1.5 whitespace-nowrap">
                     {idx > 0 && <ChevronRight size={14} className="text-text-low/50" />}

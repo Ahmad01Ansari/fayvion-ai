@@ -82,6 +82,7 @@ export function CTAWithVerticalMarquee() {
 
   useEffect(() => {
     const marqueeContainer = marqueeRef.current;
+
     if (!marqueeContainer) return;
 
     const updateOpacity = () => {

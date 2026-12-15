@@ -30,14 +30,17 @@ export function LeadAssignSelect({
   const toggleEmployee = async (empId: string) => {
     if (isSaving) return;
     const prev = selectedIds;
+
     const next = prev.includes(empId)
       ? prev.filter((id) => id !== empId)
       : [...prev, empId];
 
     setSelectedIds(next);
     setIsSaving(true);
+
     try {
       const res = await assignLead(contactId, next);
+
       if (!res.success) {
         alert(res.error || "Failed to update lead assignment");
         setSelectedIds(prev);
@@ -65,6 +68,7 @@ export function LeadAssignSelect({
         <div className="space-y-2 max-h-56 overflow-y-auto pr-1">
           {activeEmployees.map((emp) => {
             const checked = selectedIds.includes(emp._id);
+
             return (
               <button
                 key={emp._id}

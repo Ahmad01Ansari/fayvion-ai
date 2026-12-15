@@ -22,8 +22,10 @@ export function LeadStageStepper({
   const handleStageClick = async (nextStage: string) => {
     if (nextStage === currentStatus || updatingStage) return;
     setUpdatingStage(nextStage);
+
     try {
       const res = await updateSubmissionStatus(id, nextStage);
+
       if (!res.success) {
         alert(res.error || "Failed to update lead stage");
       } else {

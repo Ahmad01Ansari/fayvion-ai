@@ -259,7 +259,7 @@ export function IndustryVerticals({ industries }: { industries: (string | { name
 }
 
 // --- Demo Showcase ---
-export function DemoShowcase({ slug }: { slug: string }) {
+export function DemoShowcase({ slug: _slug }: { slug: string }) {
   return (
     <section className="section-padding bg-transparent relative overflow-hidden z-10">
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-px bg-gradient-to-r from-transparent via-border-dim to-transparent pointer-events-none" />
@@ -301,6 +301,7 @@ import { BarChart, Bar, BarXAxis, Grid, ChartTooltip, LinearGradient, BarLineInd
 
 export function CaseStudyHighlight({ caseStudy }: { caseStudy: { projectSlug: string, overview?: string, chart?: any } }) {
   const matchedProject = PORTFOLIO_PROJECTS.find((p) => p.slug === caseStudy.projectSlug);
+
   return (
     <section className="section-padding bg-transparent relative overflow-hidden z-10">
       <div className="absolute bottom-0 right-0 w-1/2 h-full bg-accent-orange/5 blur-3xl pointer-events-none" />
@@ -373,6 +374,7 @@ export function CaseStudyHighlight({ caseStudy }: { caseStudy: { projectSlug: st
     </section>
   );
 }
+
 // --- Platform Integrations ---
 export function ToolBrandLogos({ logos }: { logos: { name: string, logo: string }[] }) {
   // Utility to repeat icons enough times to ensure seamless infinite scroll

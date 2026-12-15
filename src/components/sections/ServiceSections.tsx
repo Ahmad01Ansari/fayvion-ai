@@ -1,8 +1,7 @@
 "use client";
 
-import { Container } from "../ui/Container";
 import { Badge } from "../ui/Badge";
-import { ServiceSolution, ServiceCapability, ServiceProcess } from "@/types";
+import { ServiceSolution, ServiceProcess } from "@/types";
 import { motion } from "framer-motion";
 import * as IconMap from "lucide-react";
 import React from "react";
@@ -96,6 +95,7 @@ export function SolutionsGrid({ solutions }: { solutions: ServiceSolution[] }) {
           {solutions.map((solution) => {
             // eslint-disable-next-line @typescript-eslint/no-explicit-any
             const IconRender = (IconMap as any)[solution.icon] || IconMap.Code2;
+
             return (
               <motion.div 
                 key={solution.title} 
@@ -207,6 +207,7 @@ export function ProcessTimeline({ process }: { process: ServiceProcess[] }) {
     
     // Assign varying visual status and energy to make the UI look dynamic and active
     let status: "completed" | "in-progress" | "pending" = "pending";
+
     if (index === 0) status = "completed";
     else if (index === 1) status = "in-progress";
 
