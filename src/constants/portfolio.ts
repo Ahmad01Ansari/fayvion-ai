@@ -229,17 +229,18 @@ export const PORTFOLIO_PROJECTS: Project[] = [
     services: ["Android Engineering", "PWA Development", "Audio Streaming"],
     techStack: ["Kotlin", "Android Room", "SvelteKit PWA", "WorkManager", "ExoPlayer"],
     thumbnail:
-      "https://res.cloudinary.com/u1ujue4e/image/upload/v1797333933/fayvionai/portfolio/musica-real-slide-1.png",
+      "https://res.cloudinary.com/u1ujue4e/image/upload/v1797703522/fayvionai/portfolio/musiqa-app-slide-1.png",
     screenshots: [
-      "https://res.cloudinary.com/u1ujue4e/image/upload/v1797333933/fayvionai/portfolio/musica-real-slide-1.png",
-      "https://res.cloudinary.com/u1ujue4e/image/upload/v1797333938/fayvionai/portfolio/musica-real-slide-2.png",
-      "https://res.cloudinary.com/u1ujue4e/image/upload/v1797333941/fayvionai/portfolio/musica-real-slide-3.png",
+      "https://res.cloudinary.com/u1ujue4e/image/upload/v1797703522/fayvionai/portfolio/musiqa-app-slide-1.png",
+      "https://res.cloudinary.com/u1ujue4e/image/upload/v1797703525/fayvionai/portfolio/musiqa-app-slide-2.png",
+      "https://res.cloudinary.com/u1ujue4e/image/upload/v1797703529/fayvionai/portfolio/musiqa-app-slide-3.png",
     ],
     slideshowCaptions: [
-      "Musica Home & Discovery — Real Mobile App UI",
-      "Gapless Audio Player & Synced Lyrics — Real App UI",
-      "Offline Library & Playlist Cache — Real App UI",
+      "Musiqa Online Home & Interactive Search — Real App UI",
+      "Now Playing & Vinyl Mode Player — Real App UI",
+      "Committed Search & Offline Local Library — Real App UI",
     ],
+    liveUrl: "https://github.com/Ahmad10Raza/Musiqa",
     pdfUrl: "/docs/portfolio/musica-offline-audio.pdf",
     challenge:
       "Playback queues lagged when switching tracks on weak connections and background retries drained battery on mid-range phones.",
